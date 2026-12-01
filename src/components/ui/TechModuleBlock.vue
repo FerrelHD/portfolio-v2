@@ -72,7 +72,7 @@
         >
           <!-- Subtle Pointer Sheen -->
           <div
-            class="pointer-events-none absolute inset-0 z-20 opacity-50 transition-opacity duration-300 group-hover:opacity-80"
+            class="pointer-events-none absolute inset-0 z-20 opacity-30 transition-opacity duration-300 group-hover:opacity-55"
             :style="{
               background: `radial-gradient(circle 110px at ${pointerX}% ${pointerY}%, rgba(250,249,246,0.14), transparent)`,
             }"
@@ -112,26 +112,19 @@
             </div>
 
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <h4
-                  class="truncate font-sans font-semibold tracking-tight leading-none"
-                  :class="[
-                    theme.textClass,
-                    isTwoStud && isNarrow
-                      ? 'text-[11px]'
-                      : isTwoStud || isVertCompact
-                        ? 'text-[12px]'
-                        : 'text-[13.5px]',
-                  ]"
-                >
-                  {{ module.name }}
-                </h4>
-                <span
-                  v-if="module.tier === 'core' && !isTwoStud"
-                  class="inline-block size-1.5 shrink-0 rounded-full bg-amber-300/85"
-                  title="Core Daily Driver"
-                ></span>
-              </div>
+              <h4
+                class="truncate font-sans font-semibold tracking-tight leading-none"
+                :class="[
+                  theme.textClass,
+                  isTwoStud && isNarrow
+                    ? 'text-[11px]'
+                    : isTwoStud || isVertCompact
+                      ? 'text-[12px]'
+                      : 'text-[13.5px]',
+                ]"
+              >
+                {{ module.name }}
+              </h4>
               <p
                 v-if="showRole"
                 class="truncate font-mono uppercase tracking-[0.14em]"
