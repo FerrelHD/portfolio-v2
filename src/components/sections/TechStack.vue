@@ -4,7 +4,7 @@
     @pointermove="handlePointerMove"
     class="shrink-0 w-full md:w-screen min-h-[100svh] md:h-dvh flex flex-col justify-between select-none
            bg-[#faf9f6] text-[#22201e] relative overflow-x-hidden overflow-y-auto
-           pt-20 pb-8 px-5 sm:px-6 md:pt-8 md:pb-6 lg:pt-10 lg:pb-8 md:pl-24 md:pr-12 font-sans"
+           pt-20 pb-8 px-4 sm:px-6 md:pt-6 md:pb-5 md:pl-20 md:pr-6 lg:pt-8 lg:pb-6 lg:pl-24 lg:pr-10 xl:pt-10 xl:pb-8 xl:pr-12 font-sans"
   >
     <!-- Top Editorial Header Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3 shrink-0">
@@ -20,15 +20,16 @@
       <!-- Category Filter Tabs & Quick Presets -->
       <div
         ref="controlsBarRef"
-        class="flex flex-wrap items-center gap-2"
+        class="flex flex-wrap items-center gap-2 max-w-full"
       >
-        <div class="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#22201e]/15 bg-[#ebe9e1]/60 p-1">
+        <div class="inline-flex items-center gap-1 rounded-full border border-[#22201e]/15 bg-[#ebe9e1]/60 p-1 max-w-full overflow-x-auto flex-nowrap">
           <button
             v-for="cat in TECH_CATEGORIES"
             :key="cat.id"
             type="button"
             @click="activeCategory = cat.id"
-            class="px-2.5 sm:px-3 py-1 rounded-full font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-wider transition-colors cursor-pointer"
+            :aria-pressed="activeCategory === cat.id"
+            class="shrink-0 whitespace-nowrap min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-full font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-wider transition-colors cursor-pointer"
             :class="
               activeCategory === cat.id
                 ? 'bg-[#22201e] text-[#faf9f6]'
@@ -43,17 +44,17 @@
           v-if="equippedIds.length > 0"
           type="button"
           @click="clearStack"
-          class="px-3 py-1.5 rounded-full border border-[#22201e]/20 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#22201e]/70 hover:bg-[#22201e] hover:text-[#faf9f6] transition-colors cursor-pointer"
+          class="min-h-[36px] sm:min-h-0 shrink-0 px-3 py-1.5 sm:py-1 rounded-full border border-[#22201e]/20 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#22201e]/70 hover:bg-[#22201e] hover:text-[#faf9f6] transition-colors cursor-pointer"
         >
           Reset
         </button>
       </div>
     </div>
 
-    <!-- Main Split Stage: Left Pool, Right Interactive Architectural Plinth -->
-    <div class="my-auto py-4 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 items-center w-full max-w-[1200px] mx-auto">
-      <!-- Left Column: Module Pool + Presets + Hovered Project Context -->
-      <div ref="poolColRef" class="md:col-span-7 flex flex-col gap-3 sm:gap-4">
+    <!-- Main Split Stage: Plinth-first on mobile & tablet, 2-col split on lg+ -->
+    <div class="my-auto py-3 md:py-2 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 md:gap-5 lg:gap-8 xl:gap-10 items-center w-full max-w-[1220px] mx-auto">
+      <!-- Pool Column: Module Pool + Presets + Hovered Project Context -->
+      <div ref="poolColRef" class="order-2 lg:order-1 lg:col-span-7 flex flex-col gap-3 sm:gap-3.5 min-w-0 w-full">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#22201e]/10 pb-2.5">
           <span class="font-sans text-xs uppercase tracking-[0.18em] text-[#22201e]/65 font-medium">
             Available Modules ({{ unequippedModules.length }})
@@ -67,7 +68,7 @@
               :key="preset.id"
               type="button"
               @click="applyPreset(preset.moduleIds)"
-              class="px-2.5 py-1 rounded border border-[#22201e]/15 text-[10px] font-mono uppercase tracking-wider text-[#22201e]/75 hover:border-[#22201e]/50 hover:bg-[#22201e]/5 transition-colors cursor-pointer"
+              class="min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:py-1 rounded border border-[#22201e]/15 text-[10px] font-mono uppercase tracking-wider text-[#22201e]/75 hover:border-[#22201e]/50 hover:bg-[#22201e]/5 transition-colors cursor-pointer"
             >
               {{ preset.label }}
             </button>
@@ -75,12 +76,13 @@
         </div>
 
         <!-- Unequipped Modules Grid -->
-        <div class="flex flex-wrap items-start gap-x-3.5 gap-y-5 min-h-[168px] py-2">
+        <div class="flex flex-wrap items-start gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 min-h-[112px] lg:min-h-[168px] py-2">
           <TechModuleBlock
             v-for="mod in unequippedModules"
             :key="mod.id"
             :module="mod"
             :isEquipped="false"
+            :metrics="gridMetrics"
             :pointerX="pointerX"
             :pointerY="pointerY"
             :isAnimating="!!animatingBlocks[mod.id]"
@@ -100,31 +102,34 @@
 
         <!-- Contextual Inspector Line -->
         <div class="pt-3 border-t border-[#22201e]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 text-[#22201e]/75">
-            <span class="inline-block size-2 rounded-full bg-[#22201e]/40"></span>
+          <div class="flex items-center gap-2 text-[#22201e]/75 min-w-0">
+            <span class="inline-block size-2 shrink-0 rounded-full bg-[#22201e]/40"></span>
             <template v-if="hoveredModule">
-              <span class="font-semibold text-[#22201e]">{{ hoveredModule.name }}</span>
-              <span class="text-[#22201e]/50">—</span>
-              <span class="font-mono text-[11px] text-[#22201e]/65">
+              <span class="font-semibold text-[#22201e] shrink-0">{{ hoveredModule.name }}</span>
+              <span class="text-[#22201e]/50 shrink-0">—</span>
+              <span class="font-mono text-[11px] text-[#22201e]/65 truncate">
                 Used in: {{ hoveredModule.projects.join(' · ') }}
               </span>
             </template>
             <template v-else>
-              <span class="text-[#22201e]/60">
+              <span class="hidden sm:inline text-[#22201e]/60">
                 Click any module to stack it onto the architectural plinth.
+              </span>
+              <span class="sm:hidden text-[#22201e]/60">
+                Tap any module to stack it onto the plinth above.
               </span>
             </template>
           </div>
-          <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#22201e]/45">
+          <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#22201e]/45 shrink-0">
             ● Core Daily Driver
           </span>
         </div>
       </div>
 
-      <!-- Right Column: Editorial Architectural Plinth & Stacked Modules -->
+      <!-- Plinth Column: Editorial Architectural Plinth & Stacked Modules -->
       <div
         ref="plinthColRef"
-        class="md:col-span-5 flex flex-col items-center justify-end"
+        class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-center justify-end min-w-0 w-full"
       >
         <div
           ref="plinthContainerRef"
@@ -178,11 +183,11 @@
               <!-- Top Bevel with 6 Base Pins -->
               <div
                 class="relative w-full rounded-t-[4px]"
-                style="
-                  height: 14px;
-                  background: linear-gradient(to bottom, #3a3632, #2b2824);
-                  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 2px rgba(0,0,0,0.35);
-                "
+                :style="{
+                  height: `${gridMetrics.topBevelHeight}px`,
+                  background: 'linear-gradient(to bottom, #3a3632, #2b2824)',
+                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 2px rgba(0,0,0,0.35)',
+                }"
               >
                 <div class="absolute bottom-full left-0 flex w-full">
                   <template v-for="colIdx in STACK_GRID.COLS" :key="colIdx">
@@ -193,30 +198,33 @@
                     <div
                       v-else
                       class="relative flex flex-1 items-end justify-center"
-                      style="transform: translateY(9px);"
+                      :style="{ transform: `translateY(${gridMetrics.pinOffsetY}px)` }"
                     >
                       <div
                         class="absolute -bottom-[2px] left-1/2 z-0 w-[70%] -translate-x-1/2 rounded-[50%]"
-                        style="height: 8px; background: radial-gradient(ellipse, rgba(0,0,0,0.45) 0%, transparent 72%);"
+                        :style="{
+                          height: `${Math.max(6, Math.round(gridMetrics.pinHeight * 0.67))}px`,
+                          background: 'radial-gradient(ellipse, rgba(0,0,0,0.45) 0%, transparent 72%)',
+                        }"
                       ></div>
                       <div class="relative z-10 w-[68%] max-w-[38px]">
                         <div
                           class="relative w-full overflow-hidden"
-                          style="
-                            height: 12px;
-                            border-radius: 50% / 22%;
-                            background: linear-gradient(90deg, #1b1815 0%, #3a3632 35%, #524c46 50%, #3a3632 65%, #1b1815 100%);
-                          "
+                          :style="{
+                            height: `${gridMetrics.pinHeight}px`,
+                            borderRadius: '50% / 22%',
+                            background: 'linear-gradient(90deg, #1b1815 0%, #3a3632 35%, #524c46 50%, #3a3632 65%, #1b1815 100%)',
+                          }"
                         ></div>
                         <div
                           class="absolute left-0 flex w-full items-center justify-center rounded-[50%]"
-                          style="
-                            top: -6px;
-                            height: 12px;
-                            background: linear-gradient(135deg, #696159 0%, #443f3a 55%, #2b2824 100%);
-                            border-top: 1px solid rgba(250, 249, 246, 0.25);
-                            box-shadow: inset 0 1px 2px rgba(255,255,255,0.22), 0 1px 1px rgba(0,0,0,0.35);
-                          "
+                          :style="{
+                            top: `${-gridMetrics.pinHeight / 2}px`,
+                            height: `${gridMetrics.pinHeight}px`,
+                            background: 'linear-gradient(135deg, #696159 0%, #443f3a 55%, #2b2824 100%)',
+                            borderTop: '1px solid rgba(250, 249, 246, 0.25)',
+                            boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.22), 0 1px 1px rgba(0,0,0,0.35)',
+                          }"
                         ></div>
                       </div>
                     </div>
@@ -226,7 +234,8 @@
 
               <!-- Plinth Body -->
               <div
-                class="relative w-full overflow-hidden border-x border-black/20 px-5 py-4"
+                class="relative w-full overflow-hidden border-x border-black/20"
+                :class="gridMetrics.isCompact || gridMetrics.isNarrow ? 'px-3.5 py-2.5 sm:px-4 sm:py-3' : 'px-5 py-4'"
                 style="background: linear-gradient(180deg, #282523 0%, #22201e 60%, #1a1816 100%);"
               >
                 <div class="flex items-center justify-between gap-3">
@@ -234,7 +243,7 @@
                     <span class="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#faf9f6]/50">
                       FERREL // STACK_PLINTH
                     </span>
-                    <h3 class="mt-1 truncate font-serif text-xl text-[#faf9f6] tracking-tight">
+                    <h3 class="mt-1 truncate font-serif text-lg sm:text-xl text-[#faf9f6] tracking-tight">
                       {{ stackProfile.title }}
                     </h3>
                   </div>
@@ -247,7 +256,7 @@
                     </span>
                   </div>
                 </div>
-                <p class="mt-2 font-sans text-[11.5px] leading-relaxed text-[#faf9f6]/65">
+                <p class="mt-2 font-sans text-[11px] sm:text-[11.5px] leading-relaxed text-[#faf9f6]/65">
                   {{ stackProfile.summary }}
                 </p>
               </div>
@@ -255,11 +264,11 @@
               <!-- Plinth Bottom Lip -->
               <div
                 class="relative w-full rounded-b-[4px]"
-                style="
-                  height: 9px;
-                  background: #141210;
-                  box-shadow: inset 0 1px 3px rgba(0,0,0,0.45);
-                "
+                :style="{
+                  height: `${gridMetrics.bottomLipHeight + 1}px`,
+                  background: '#141210',
+                  boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.45)',
+                }"
               ></div>
             </div>
         </div>
@@ -269,14 +278,15 @@
     <!-- Bottom Editorial Footer Bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#22201e]/10 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#22201e]/50 shrink-0">
       <span>MODULAR ARCHITECTURE INDEX</span>
-      <span>CLICK EQUIPPED BLOCK TO REMOVE</span>
+      <span class="hidden sm:inline">CLICK EQUIPPED BLOCK TO REMOVE</span>
+      <span class="sm:hidden">TAP EQUIPPED BLOCK TO REMOVE</span>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
   import { computed, onMounted, ref } from 'vue';
-  import { useWindowSize } from '@vueuse/core';
+  import { useElementSize, useWindowSize } from '@vueuse/core';
   import gsap from 'gsap';
   import {
     STACK_PRESETS,
@@ -311,7 +321,7 @@
   const plinthContainerRef = ref<HTMLElement | null>(null);
 
   const handlePointerMove = (e: PointerEvent) => {
-    if (typeof window === 'undefined') return;
+    if (e.pointerType === 'touch' || typeof window === 'undefined') return;
     pointerX.value = Math.round((e.clientX / window.innerWidth) * 100);
     pointerY.value = Math.round((e.clientY / window.innerHeight) * 100);
   };
@@ -337,9 +347,15 @@
   );
 
   const { width, height } = useWindowSize();
+  const { width: plinthColWidth } = useElementSize(plinthColRef);
 
   const gridMetrics = computed(() =>
-    computeGridMetrics(width.value || 1280, height.value || 800, packed.value.maxRow)
+    computeGridMetrics(
+      width.value || 1280,
+      height.value || 800,
+      packed.value.maxRow,
+      plinthColWidth.value || undefined
+    )
   );
 
   const plinthWidth = computed(() => gridMetrics.value.cols * gridMetrics.value.studWidth);
