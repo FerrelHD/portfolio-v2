@@ -17,34 +17,42 @@
         </h2>
       </div>
 
-      <!-- Category Filter Tabs & Quick Presets -->
+      <!-- Category Filter Tabs & Quick Reset -->
       <div
         ref="controlsBarRef"
-        class="flex flex-wrap items-center gap-2 max-w-full"
+        class="flex flex-wrap items-center gap-3 sm:gap-4 max-w-full"
       >
-        <div class="inline-flex items-center gap-1 rounded-full border border-[#22201e]/15 bg-[#ebe9e1]/60 p-1 max-w-full overflow-x-auto flex-nowrap">
+        <div class="inline-flex items-center gap-4 sm:gap-5 max-w-full overflow-x-auto flex-nowrap">
           <button
             v-for="cat in TECH_CATEGORIES"
             :key="cat.id"
             type="button"
             @click="activeCategory = cat.id"
             :aria-pressed="activeCategory === cat.id"
-            class="shrink-0 whitespace-nowrap min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-full font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-wider transition-colors cursor-pointer"
+            class="shrink-0 whitespace-nowrap min-h-[36px] sm:min-h-0 py-1 font-sans text-[11px] sm:text-xs uppercase tracking-[0.14em] border-b transition-colors cursor-pointer"
             :class="
               activeCategory === cat.id
-                ? 'bg-[#22201e] text-[#faf9f6]'
-                : 'text-[#22201e]/65 hover:text-[#22201e]'
+                ? 'border-[#22201e] text-[#22201e] font-semibold'
+                : 'border-transparent text-[#22201e]/50 hover:text-[#22201e] font-medium'
             "
           >
             {{ cat.label }}
           </button>
         </div>
 
+        <span
+          v-if="equippedIds.length > 0"
+          class="hidden sm:inline text-[#22201e]/20 text-xs"
+          aria-hidden="true"
+        >
+          /
+        </span>
+
         <button
           v-if="equippedIds.length > 0"
           type="button"
           @click="clearStack"
-          class="min-h-[36px] sm:min-h-0 shrink-0 px-3 py-1.5 sm:py-1 rounded-full border border-[#22201e]/20 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#22201e]/70 hover:bg-[#22201e] hover:text-[#faf9f6] transition-colors cursor-pointer"
+          class="shrink-0 min-h-[36px] sm:min-h-0 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#22201e]/55 hover:text-[#22201e] border-b border-transparent hover:border-[#22201e]/50 transition-colors cursor-pointer"
         >
           Reset
         </button>
@@ -53,44 +61,66 @@
 
     <!-- Main Split Stage: Plinth-first on mobile & tablet, 2-col split on lg+ -->
     <div class="my-auto py-3 md:py-2 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 md:gap-5 lg:gap-8 xl:gap-10 items-center w-full max-w-[1220px] mx-auto">
-      <!-- Pool Column: Module Pool + Presets + Hovered Project Context -->
+      <!-- Pool Column: Calm Editorial Index + Presets + Hovered Project Context -->
       <div ref="poolColRef" class="order-2 lg:order-1 lg:col-span-7 flex flex-col gap-3 sm:gap-3.5 min-w-0 w-full">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#22201e]/10 pb-2.5">
-          <span class="font-sans text-xs uppercase tracking-[0.18em] text-[#22201e]/65 font-medium">
-            Available Modules ({{ unequippedModules.length }})
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#22201e]/10 pb-2">
+          <span class="font-sans text-[11px] uppercase tracking-[0.2em] text-[#22201e]/55 font-medium">
+            INDEX ({{ unequippedModules.length }})
           </span>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-[#22201e]/45 mr-1">
-              Presets:
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#22201e]/40">
+              Presets
             </span>
             <button
               v-for="preset in STACK_PRESETS"
               :key="preset.id"
               type="button"
               @click="applyPreset(preset.moduleIds)"
-              class="min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:py-1 rounded border border-[#22201e]/15 text-[10px] font-mono uppercase tracking-wider text-[#22201e]/75 hover:border-[#22201e]/50 hover:bg-[#22201e]/5 transition-colors cursor-pointer"
+              class="min-h-[36px] sm:min-h-0 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider border-b transition-colors cursor-pointer"
+              :class="
+                isPresetActive(preset.moduleIds)
+                  ? 'border-[#22201e]/70 text-[#22201e] font-medium'
+                  : 'border-transparent text-[#22201e]/55 hover:text-[#22201e] hover:border-[#22201e]/35'
+              "
             >
               {{ preset.label }}
             </button>
           </div>
         </div>
 
-        <!-- Unequipped Modules Grid -->
-        <div class="flex flex-wrap items-start gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 min-h-[112px] lg:min-h-[168px] py-2">
-          <TechModuleBlock
+        <!-- Unequipped Modules Flat Editorial Index -->
+        <div class="flex flex-wrap items-start gap-2 sm:gap-2.5 min-h-[96px] lg:min-h-[140px] py-1">
+          <button
             v-for="mod in unequippedModules"
             :key="mod.id"
-            :module="mod"
-            :isEquipped="false"
-            :metrics="gridMetrics"
-            :pointerX="pointerX"
-            :pointerY="pointerY"
-            :isAnimating="!!animatingBlocks[mod.id]"
-            :startRect="animatingBlocks[mod.id] || null"
-            @toggle="handleToggleEquip"
-            @hover="hoveredModule = $event"
-            @animationComplete="clearAnimating(mod.id)"
-          />
+            type="button"
+            @click="handleToggleEquip(mod, $event)"
+            @mouseenter="hoveredModule = mod"
+            @mouseleave="hoveredModule = null"
+            @focus="hoveredModule = mod"
+            @blur="hoveredModule = null"
+            :aria-label="`Add ${mod.name} (${mod.role}) to stack`"
+            class="tech-module-wrapper group inline-flex items-center gap-2 min-h-[40px] sm:min-h-[38px] px-3 py-1.5 rounded-[6px] border border-[#22201e]/12 bg-[#f3f0e9]/80 hover:bg-[#eae5da] hover:border-[#22201e]/30 active:scale-[0.98] text-[#22201e] transition-all duration-150 cursor-pointer touch-manipulation select-none"
+          >
+            <svg
+              v-if="TECH_ICON_PATHS[mod.id]"
+              :viewBox="TECH_ICON_PATHS[mod.id].viewBox"
+              fill="currentColor"
+              class="size-3.5 shrink-0 text-[#22201e]/65 group-hover:text-[#22201e] transition-colors"
+              aria-hidden="true"
+            >
+              <path v-for="(d, i) in TECH_ICON_PATHS[mod.id].paths" :key="i" :d="d" />
+            </svg>
+            <span class="font-sans text-xs sm:text-[13px] font-medium tracking-tight leading-none">
+              {{ mod.name }}
+            </span>
+            <span
+              class="font-mono text-[11px] leading-none text-[#22201e]/30 group-hover:text-[#22201e]/75 transition-colors"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </button>
 
           <p
             v-if="unequippedModules.length === 0"
@@ -101,28 +131,24 @@
         </div>
 
         <!-- Contextual Inspector Line -->
-        <div class="pt-3 border-t border-[#22201e]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 text-[#22201e]/75 min-w-0">
-            <span class="inline-block size-2 shrink-0 rounded-full bg-[#22201e]/40"></span>
-            <template v-if="hoveredModule">
-              <span class="font-semibold text-[#22201e] shrink-0">{{ hoveredModule.name }}</span>
-              <span class="text-[#22201e]/50 shrink-0">—</span>
-              <span class="font-mono text-[11px] text-[#22201e]/65 truncate">
-                Used in: {{ hoveredModule.projects.join(' · ') }}
-              </span>
-            </template>
-            <template v-else>
-              <span class="hidden sm:inline text-[#22201e]/60">
-                Click any module to stack it onto the architectural plinth.
-              </span>
-              <span class="sm:hidden text-[#22201e]/60">
-                Tap any module to stack it onto the plinth above.
-              </span>
-            </template>
-          </div>
-          <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#22201e]/45 shrink-0">
-            ● Core Daily Driver
-          </span>
+        <div class="pt-3 border-t border-[#22201e]/10 text-xs min-h-[28px] truncate">
+          <template v-if="hoveredModule">
+            <span class="font-medium text-[#22201e]">{{ hoveredModule.name }}</span>
+            <span class="text-[#22201e]/35 mx-1.5">—</span>
+            <span class="text-[#22201e]/65">{{ hoveredModule.role }}</span>
+            <span class="text-[#22201e]/35 mx-1.5">·</span>
+            <span class="font-mono text-[11px] text-[#22201e]/55">
+              {{ hoveredModule.projects.join(', ') }}
+            </span>
+          </template>
+          <template v-else>
+            <span class="hidden sm:inline text-[#22201e]/55">
+              Click any module to stack it onto the plinth.
+            </span>
+            <span class="sm:hidden text-[#22201e]/55">
+              Tap any module to stack it onto the plinth above.
+            </span>
+          </template>
         </div>
       </div>
 
@@ -133,7 +159,7 @@
       >
         <div
           ref="plinthContainerRef"
-          class="relative rounded-lg shadow-[0_18px_40px_rgba(34,32,30,0.16)]"
+          class="relative rounded-lg shadow-[0_14px_32px_rgba(34,32,30,0.12)]"
           :style="{
             width: `${plinthWidth}px`,
             marginTop: `${towerHeight}px`,
@@ -240,21 +266,16 @@
               >
                 <div class="flex items-center justify-between gap-3">
                   <div class="min-w-0">
-                    <span class="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#faf9f6]/50">
-                      FERREL // STACK_PLINTH
+                    <span class="block font-sans text-[9px] uppercase tracking-[0.22em] text-[#faf9f6]/45">
+                      STACK PROFILE
                     </span>
                     <h3 class="mt-1 truncate font-serif text-lg sm:text-xl text-[#faf9f6] tracking-tight">
                       {{ stackProfile.title }}
                     </h3>
                   </div>
-                  <div class="shrink-0 rounded border border-white/15 bg-white/[0.05] px-2.5 py-1 text-right">
-                    <span class="block font-mono text-[10px] uppercase tracking-wider text-[#faf9f6]/85 tabular-nums">
-                      {{ equippedModules.length }}/{{ TECH_MODULES.length }}
-                    </span>
-                    <span class="block font-mono text-[8px] uppercase tracking-[0.16em] text-[#faf9f6]/45">
-                      EQUIPPED
-                    </span>
-                  </div>
+                  <span class="shrink-0 font-mono text-[11px] uppercase tracking-wider text-[#faf9f6]/60 tabular-nums">
+                    {{ equippedModules.length }}/{{ TECH_MODULES.length }}
+                  </span>
                 </div>
                 <p class="mt-2 font-sans text-[11px] sm:text-[11.5px] leading-relaxed text-[#faf9f6]/65">
                   {{ stackProfile.summary }}
@@ -276,10 +297,10 @@
     </div>
 
     <!-- Bottom Editorial Footer Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#22201e]/10 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#22201e]/50 shrink-0">
-      <span>MODULAR ARCHITECTURE INDEX</span>
-      <span class="hidden sm:inline">CLICK EQUIPPED BLOCK TO REMOVE</span>
-      <span class="sm:hidden">TAP EQUIPPED BLOCK TO REMOVE</span>
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#22201e]/10 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#22201e]/45 shrink-0">
+      <span>STACK ARCHITECTURE</span>
+      <span class="hidden sm:inline">Click equipped block to remove</span>
+      <span class="sm:hidden">Tap equipped block to remove</span>
     </div>
   </section>
 </template>
@@ -303,6 +324,7 @@
     getHiddenModuleStuds,
     packStackModules,
   } from '@/utils/techStackGrid';
+  import { TECH_ICON_PATHS } from '@/utils/techStackTheme';
   import { prefersReducedMotion } from '@/utils/motion';
   import TechModuleBlock from '@/components/ui/TechModuleBlock.vue';
 
@@ -384,23 +406,30 @@
     );
   };
 
+  const isPresetActive = (ids: string[]) =>
+    ids.length === equippedIds.value.length &&
+    ids.every((id) => equippedIds.value.includes(id));
+
   const handleToggleEquip = (mod: TechModule, event: MouseEvent) => {
     hoveredModule.value = mod;
+
+    if (equippedIds.value.includes(mod.id)) {
+      clearAnimating(mod.id);
+      equippedIds.value = equippedIds.value.filter((x) => x !== mod.id);
+      return;
+    }
+
     if (animatingBlocks.value[mod.id]) return;
 
     const target = event.currentTarget as HTMLElement | null;
-    const wrapper = target?.closest('.tech-module-wrapper') as HTMLElement | null;
+    const wrapper = (target?.closest('.tech-module-wrapper') ?? target) as HTMLElement | null;
     if (wrapper) {
       const startRect = wrapper.getBoundingClientRect();
       animatingBlocks.value = { ...animatingBlocks.value, [mod.id]: startRect };
     }
 
-    if (equippedIds.value.includes(mod.id)) {
-      equippedIds.value = equippedIds.value.filter((x) => x !== mod.id);
-    } else {
-      equippedIds.value = [...equippedIds.value, mod.id];
-      setTimeout(triggerPlinthImpact, 760);
-    }
+    equippedIds.value = [...equippedIds.value, mod.id];
+    setTimeout(triggerPlinthImpact, 760);
   };
 
   const applyPreset = (ids: string[]) => {
