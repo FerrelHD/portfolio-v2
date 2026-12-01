@@ -106,4 +106,37 @@ describe('techStackGrid', () => {
     assert.ok(mobile.studWidth < normal.studWidth);
     assert.equal(Number.isInteger(mobile.studWidth), true);
   });
+
+  it('clamps studWidth to containerWidth while preserving a 40px floor', () => {
+    const phone320 = computeGridMetrics(320, 640, 2, 288);
+    assert.ok(phone320.cols * phone320.studWidth <= 288 - 10);
+    assert.ok(phone320.studWidth >= 40);
+
+    const narrowSplit = computeGridMetrics(1024, 768, 2, 340);
+    assert.ok(narrowSplit.cols * narrowSplit.studWidth <= 340 - 10);
+
+    const ultraTight = computeGridMetrics(320, 640, 1, 180);
+    assert.equal(ultraTight.studWidth, 40);
+  });
+
+  it('sets isNarrow and scales pin geometry down when studWidth <= 52', () => {
+    const narrow = computeGridMetrics(375, 812, 2, 290);
+    const wide = computeGridMetrics(1440, 960, 2);
+
+    assert.equal(narrow.isNarrow, true);
+    assert.ok(narrow.studWidth <= 52);
+    assert.ok(narrow.pinHeight < wide.pinHeight);
+
+    assert.equal(wide.isNarrow, false);
+    assert.equal(wide.pinHeight, 12);
+  });
+
+  it('switches tablet stacked layout to compact mode on taller stacks and keeps bevel overlap math', () => {
+    const tabletShort = computeGridMetrics(820, 1024, 1);
+    const tabletTall = computeGridMetrics(820, 820, 3);
+
+    assert.equal(tabletShort.isCompact, false);
+    assert.equal(tabletTall.isCompact, true);
+    assert.equal(tabletTall.rowHeight, tabletTall.blockHeight - tabletTall.bevelOverlap);
+  });
 });

@@ -20,37 +20,59 @@ export interface GridMetrics {
   bevelOverlap: number;
   blockHeight: number;
   rowHeight: number;
+  pinHeight: number;
+  pinOffsetY: number;
   isCompact: boolean;
+  isNarrow: boolean;
 }
 
 export function computeGridMetrics(
   viewportWidth: number,
   viewportHeight: number,
-  maxRow: number
+  maxRow: number,
+  containerWidth?: number
 ): GridMetrics {
   const cols = STACK_GRID.COLS;
   let studWidth: number = STACK_GRID.STUD_WIDTH;
   if (viewportWidth < 768) {
-    studWidth = Math.max(44, Math.min(58, Math.floor((viewportWidth - 44) / cols)));
+    studWidth = Math.max(44, Math.min(58, Math.floor((viewportWidth - 42) / cols)));
   } else if (viewportWidth < 1024) {
-    studWidth = 52;
-  } else if (viewportWidth < 1280) {
     studWidth = 58;
+  } else if (viewportWidth < 1280) {
+    studWidth = 56;
   }
 
+  if (typeof containerWidth === 'number' && containerWidth > 0) {
+    const maxStudFromContainer = Math.floor((containerWidth - 10) / cols);
+    studWidth = Math.max(40, Math.min(studWidth, maxStudFromContainer));
+  }
+
+  const isNarrow = studWidth <= 52;
   const rows = Math.max(0, maxRow + 1);
-  const availableHeight = Math.max(260, viewportHeight - 190);
+  const isTabletStacked = viewportWidth >= 768 && viewportWidth < 1024;
+  const availableHeight = isTabletStacked
+    ? Math.max(220, Math.floor((viewportHeight - 170) * 0.52))
+    : Math.max(260, viewportHeight - 190);
   const normalTotal =
     STACK_GRID.PLINTH_BASE_HEIGHT +
     rows * STACK_GRID.ROW_HEIGHT +
     (rows > 0 ? STACK_GRID.BEVEL_OVERLAP : 0);
 
-  if (viewportWidth >= 768 && (normalTotal > availableHeight || (rows >= 6 && viewportHeight < 840))) {
-    const topBevelHeight = 12;
+  if (
+    viewportWidth >= 768 &&
+    (normalTotal > availableHeight ||
+      (rows >= 6 && viewportHeight < 840) ||
+      (isTabletStacked && rows >= 3 && viewportHeight < 920))
+  ) {
+    const topBevelHeight = 11;
     const bottomLipHeight = 6;
-    const bevelOverlap = 10;
-    const compactTotal = 108 + rows * (topBevelHeight + 36 + bottomLipHeight - bevelOverlap) + bevelOverlap;
-    const faceHeight = compactTotal > availableHeight ? 32 : 36;
+    const bevelOverlap = 9;
+    const compactTotal36 =
+      104 + rows * (topBevelHeight + 36 + bottomLipHeight - bevelOverlap) + bevelOverlap;
+    const compactTotal32 =
+      104 + rows * (topBevelHeight + 32 + bottomLipHeight - bevelOverlap) + bevelOverlap;
+    const faceHeight =
+      compactTotal36 <= availableHeight ? 36 : compactTotal32 <= availableHeight ? 32 : 28;
     const blockHeight = topBevelHeight + faceHeight + bottomLipHeight;
     return {
       cols,
@@ -61,7 +83,10 @@ export function computeGridMetrics(
       bevelOverlap,
       blockHeight,
       rowHeight: blockHeight - bevelOverlap,
+      pinHeight: 9,
+      pinOffsetY: 7,
       isCompact: true,
+      isNarrow,
     };
   }
 
@@ -74,7 +99,10 @@ export function computeGridMetrics(
     bevelOverlap: 12,
     blockHeight: 68,
     rowHeight: 56,
+    pinHeight: isNarrow ? 9 : 12,
+    pinOffsetY: isNarrow ? 7 : 9,
     isCompact: false,
+    isNarrow,
   };
 }
 
