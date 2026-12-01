@@ -10,7 +10,7 @@
       @mouseenter="emit('hover', module)"
       @focus="emit('hover', module)"
       :aria-label="`${isEquipped ? 'Remove' : 'Add'} ${module.name} (${module.role}) ${isEquipped ? 'from' : 'to'} stack`"
-      class="group relative w-full shrink-0 cursor-pointer touch-none select-none rounded-md text-left transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22201e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6]"
+      class="group relative w-full shrink-0 cursor-pointer touch-manipulation select-none rounded-md text-left transition-transform duration-200 ease-out md:hover:-translate-y-1 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22201e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6]"
     >
       <div class="relative w-full">
         <!-- Top Bevel & Architectural Pins -->
@@ -28,17 +28,20 @@
               <div
                 v-else
                 class="relative flex flex-1 items-end justify-center"
-                style="transform: translateY(9px);"
+                :style="{ transform: `translateY(${pinOffsetY}px)` }"
               >
                 <div
                   class="absolute -bottom-[2px] left-1/2 z-0 w-[70%] -translate-x-1/2 rounded-[50%]"
-                  style="height: 8px; background: radial-gradient(ellipse, rgba(0,0,0,0.45) 0%, transparent 72%);"
+                  :style="{
+                    height: `${pinShadowHeight}px`,
+                    background: 'radial-gradient(ellipse, rgba(0,0,0,0.45) 0%, transparent 72%)',
+                  }"
                 ></div>
                 <div class="relative z-10 w-[68%] max-w-[38px]">
                   <div
                     class="relative w-full overflow-hidden"
                     :style="{
-                      height: '12px',
+                      height: `${pinHeight}px`,
                       borderRadius: '50% / 22%',
                       background: theme.pinWall,
                     }"
@@ -46,8 +49,8 @@
                   <div
                     class="absolute left-0 flex w-full items-center justify-center rounded-[50%]"
                     :style="{
-                      top: '-6px',
-                      height: '12px',
+                      top: `${-pinHeight / 2}px`,
+                      height: `${pinHeight}px`,
                       background: theme.pinCap,
                       borderTop: `1px solid ${theme.pinRim}`,
                       boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.25), 0 1px 1px rgba(0,0,0,0.35)',
@@ -77,19 +80,31 @@
 
           <div
             class="relative z-30 flex w-full items-center"
-            :class="isCompact ? 'gap-2 px-2.5' : 'gap-3 px-3.5'"
+            :class="
+              isTwoStud && isNarrow
+                ? 'gap-1.5 px-1.5'
+                : isTwoStud || isVertCompact
+                  ? 'gap-2 px-2.5'
+                  : 'gap-3 px-3.5'
+            "
             :style="{ height: `${faceHeight}px` }"
           >
             <div
               class="flex shrink-0 items-center justify-center rounded-[4px]"
-              :class="[theme.iconBgClass, isCompact ? 'size-7' : 'size-8']"
+              :class="[
+                theme.iconBgClass,
+                isTwoStud && isNarrow ? 'size-5' : isTwoStud || isVertCompact ? 'size-6' : 'size-8',
+              ]"
             >
               <svg
                 v-if="iconSpec"
                 :viewBox="iconSpec.viewBox"
                 fill="currentColor"
                 class="shrink-0"
-                :class="[theme.iconClass, isCompact ? 'size-3.5' : 'size-4']"
+                :class="[
+                  theme.iconClass,
+                  isTwoStud && isNarrow ? 'size-3' : isTwoStud || isVertCompact ? 'size-3.5' : 'size-4',
+                ]"
                 aria-hidden="true"
               >
                 <path v-for="(d, i) in iconSpec.paths" :key="i" :d="d" />
@@ -100,20 +115,30 @@
               <div class="flex items-center gap-1.5">
                 <h4
                   class="truncate font-sans font-semibold tracking-tight leading-none"
-                  :class="[theme.textClass, isCompact ? 'text-[12px]' : 'text-[13.5px]']"
+                  :class="[
+                    theme.textClass,
+                    isTwoStud && isNarrow
+                      ? 'text-[11px]'
+                      : isTwoStud || isVertCompact
+                        ? 'text-[12px]'
+                        : 'text-[13.5px]',
+                  ]"
                 >
                   {{ module.name }}
                 </h4>
                 <span
-                  v-if="module.tier === 'core' && !isCompact"
+                  v-if="module.tier === 'core' && !isTwoStud"
                   class="inline-block size-1.5 shrink-0 rounded-full bg-amber-300/85"
                   title="Core Daily Driver"
                 ></span>
               </div>
               <p
-                v-if="!isCompact"
-                class="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.14em]"
-                :class="theme.subtextClass"
+                v-if="showRole"
+                class="truncate font-mono uppercase tracking-[0.14em]"
+                :class="[
+                  theme.subtextClass,
+                  isVertCompact ? 'mt-0.5 text-[8.5px]' : 'mt-1 text-[9px]',
+                ]"
               >
                 {{ module.role }}
               </p>
@@ -178,7 +203,13 @@
   const bottomLipHeight = computed(() => props.metrics?.bottomLipHeight ?? 8);
 
   const widthPx = computed(() => props.module.studs * studWidth.value);
-  const isCompact = computed(() => props.module.studs <= 2);
+  const isTwoStud = computed(() => props.module.studs <= 2);
+  const isVertCompact = computed(() => Boolean(props.metrics?.isCompact));
+  const isNarrow = computed(() => Boolean(props.metrics?.isNarrow) || studWidth.value <= 52);
+  const pinHeight = computed(() => props.metrics?.pinHeight ?? 12);
+  const pinOffsetY = computed(() => props.metrics?.pinOffsetY ?? 9);
+  const pinShadowHeight = computed(() => Math.max(6, Math.round(pinHeight.value * 0.67)));
+  const showRole = computed(() => !isTwoStud.value && faceHeight.value >= 36);
   const theme = computed(() => EDITORIAL_BLOCK_THEMES[props.module.tone]);
   const iconSpec = computed(() => TECH_ICON_PATHS[props.module.id]);
 
@@ -200,7 +231,8 @@
       const endRect = wrapperRef.value.getBoundingClientRect();
       const dx = startRect.left - endRect.left;
       const dy = startRect.top - endRect.top;
-      const apexY = Math.min(dy, 0) - STACK_GRID.APEX_HEIGHT;
+      const apexOffset = isVertCompact.value ? 72 : STACK_GRID.APEX_HEIGHT;
+      const apexY = Math.min(dy, 0) - apexOffset;
 
       activeAnimation = wrapperRef.value.animate(
         [
