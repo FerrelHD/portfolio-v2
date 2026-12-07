@@ -3,10 +3,9 @@
     <SamsungError />
   </template>
 
-  <!-- Film Grain / Noise Overlay (Applied across ALL sections - Light & Dark, desktop only to avoid mobile GPU lag) -->
+  <!-- SVG Fractal Noise / Film Grain Overlay (GPU-cached seamless tile across Light & Dark sections) -->
   <div
-    class="pointer-events-none fixed inset-0 z-[120] hidden md:block opacity-[0.07]"
-    :style="{ backgroundImage: `url(${filmGrainUrl})`, backgroundRepeat: 'repeat', backgroundSize: '88px 88px' }"
+    class="fractal-noise-overlay pointer-events-none fixed inset-0 z-[120] opacity-[0.10] md:opacity-[0.15]"
     aria-hidden="true"
   ></div>
 
@@ -117,7 +116,6 @@
   import { ScrollTrigger } from 'gsap/all';
   import { lenis } from './lenis';
   import { featuredProjects } from '@/data/projects';
-  import filmGrainUrl from '@/assets/images/film-grain.png';
 
   const WORKS_START_INDEX = 2;
   const WORKS_COUNT = featuredProjects.length;
