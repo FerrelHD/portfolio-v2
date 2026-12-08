@@ -3,12 +3,6 @@
     <SamsungError />
   </template>
 
-  <!-- SVG Fractal Noise / Film Grain Overlay (GPU-cached seamless tile across Light & Dark sections) -->
-  <div
-    class="fractal-noise-overlay pointer-events-none fixed inset-0 z-[120] opacity-[0.10] md:opacity-[0.15]"
-    aria-hidden="true"
-  ></div>
-
   <!-- Fixed Left Rail Navigation & Frame (Adaptive isDark theme, transparent during intro then solid) -->
   <LeftRail
     :progress="scrollProgress"
