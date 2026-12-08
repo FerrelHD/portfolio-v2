@@ -299,7 +299,7 @@
   const animatingBlocks = ref<Record<string, DOMRect>>({});
   const hoveredModule = ref<TechModule | null>(null);
 
-  const techGroups = TECH_CATEGORIES.filter((cat) => cat.id !== 'all').map((cat) => ({
+  const techGroups = TECH_CATEGORIES.map((cat) => ({
     id: cat.id,
     label: cat.label,
     modules: TECH_MODULES.filter((mod) => mod.category === cat.id),

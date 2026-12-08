@@ -15,14 +15,7 @@ export interface TechModule {
   tone: PinTone;
 }
 
-export interface StackPreset {
-  id: string;
-  label: string;
-  moduleIds: string[];
-}
-
-export const TECH_CATEGORIES: { id: 'all' | TechCategory; label: string }[] = [
-  { id: 'all', label: 'All' },
+export const TECH_CATEGORIES: { id: TechCategory; label: string }[] = [
   { id: 'frontend', label: 'Frontend & Motion' },
   { id: 'backend', label: 'Backend & Cloud' },
   { id: 'ml-3d', label: 'ML & 3D' },
@@ -148,23 +141,5 @@ export const TECH_MODULES: TechModule[] = [
     studs: 2,
     projects: ['Street Rush', 'Gunung Gede Simulation'],
     tone: 'terracotta',
-  },
-];
-
-export const STACK_PRESETS: StackPreset[] = [
-  {
-    id: 'editorial-web',
-    label: 'Editorial Web',
-    moduleIds: ['vue', 'typescript', 'tailwind', 'gsap'],
-  },
-  {
-    id: 'creative-3d',
-    label: 'Creative 3D',
-    moduleIds: ['nextjs', 'react', 'threejs', 'gsap'],
-  },
-  {
-    id: 'fullstack-ml',
-    label: 'Full-Stack & ML',
-    moduleIds: ['laravel', 'supabase', 'python-ml', 'nodejs'],
   },
 ];
