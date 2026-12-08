@@ -17,42 +17,16 @@
         </h2>
       </div>
 
-      <!-- Category Filter Tabs & Quick Reset -->
+      <!-- Single Minimal Action Link (Matches Works / Activity Button Style) -->
       <div
         ref="controlsBarRef"
-        class="flex flex-wrap items-center gap-3 sm:gap-4 max-w-full"
+        class="flex items-center"
       >
-        <div class="inline-flex items-center gap-4 sm:gap-5 max-w-full overflow-x-auto flex-nowrap">
-          <button
-            v-for="cat in TECH_CATEGORIES"
-            :key="cat.id"
-            type="button"
-            @click="activeCategory = cat.id"
-            :aria-pressed="activeCategory === cat.id"
-            class="shrink-0 whitespace-nowrap min-h-[36px] sm:min-h-0 py-1 font-sans text-[11px] sm:text-xs uppercase tracking-[0.14em] border-b transition-colors cursor-pointer"
-            :class="
-              activeCategory === cat.id
-                ? 'border-[#22201e] text-[#22201e] font-semibold'
-                : 'border-transparent text-[#22201e]/50 hover:text-[#22201e] font-medium'
-            "
-          >
-            {{ cat.label }}
-          </button>
-        </div>
-
-        <span
-          v-if="equippedIds.length > 0"
-          class="hidden sm:inline text-[#22201e]/20 text-xs"
-          aria-hidden="true"
-        >
-          /
-        </span>
-
         <button
           v-if="equippedIds.length > 0"
           type="button"
           @click="clearStack"
-          class="shrink-0 min-h-[36px] sm:min-h-0 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#22201e]/55 hover:text-[#22201e] border-b border-transparent hover:border-[#22201e]/50 transition-colors cursor-pointer"
+          class="inline-flex items-center min-h-[44px] md:min-h-0 text-xs md:text-sm font-medium uppercase tracking-wider text-[#22201e]/70 hover:text-[#22201e] border-b border-transparent hover:border-black/60 transition-colors cursor-pointer select-none"
         >
           Reset
         </button>
@@ -61,77 +35,72 @@
 
     <!-- Main Split Stage: Plinth-first on mobile & tablet, 2-col split on lg+ -->
     <div class="my-auto py-3 md:py-2 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 md:gap-5 lg:gap-8 xl:gap-10 items-center w-full max-w-[1220px] mx-auto">
-      <!-- Pool Column: Calm Editorial Index + Presets + Hovered Project Context -->
-      <div ref="poolColRef" class="order-2 lg:order-1 lg:col-span-7 flex flex-col gap-3 sm:gap-3.5 min-w-0 w-full">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#22201e]/10 pb-2">
-          <span class="font-sans text-[11px] uppercase tracking-[0.2em] text-[#22201e]/55 font-medium">
-            INDEX ({{ unequippedModules.length }})
-          </span>
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-[#22201e]/40">
-              Presets
+      <!-- Left Column: Grouped Editorial Text Index (Borderless, No Cards) -->
+      <div ref="poolColRef" class="order-2 lg:order-1 lg:col-span-7 flex flex-col gap-4 min-w-0 w-full">
+        <div class="divide-y divide-[#22201e]/10 border-y border-[#22201e]/10">
+          <div
+            v-for="group in techGroups"
+            :key="group.id"
+            class="py-3.5 sm:py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline"
+          >
+            <span class="sm:col-span-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#22201e]/50">
+              {{ group.label }}
             </span>
-            <button
-              v-for="preset in STACK_PRESETS"
-              :key="preset.id"
-              type="button"
-              @click="applyPreset(preset.moduleIds)"
-              class="min-h-[36px] sm:min-h-0 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider border-b transition-colors cursor-pointer"
-              :class="
-                isPresetActive(preset.moduleIds)
-                  ? 'border-[#22201e]/70 text-[#22201e] font-medium'
-                  : 'border-transparent text-[#22201e]/55 hover:text-[#22201e] hover:border-[#22201e]/35'
-              "
-            >
-              {{ preset.label }}
-            </button>
+
+            <div class="sm:col-span-8 flex flex-wrap items-center gap-x-5 gap-y-1.5 sm:gap-y-2">
+              <button
+                v-for="mod in group.modules"
+                :key="mod.id"
+                type="button"
+                @click="handleToggleEquip(mod, $event)"
+                @mouseenter="hoveredModule = mod"
+                @mouseleave="hoveredModule = null"
+                @focus="hoveredModule = mod"
+                @blur="hoveredModule = null"
+                :aria-pressed="isEquipped(mod.id)"
+                :aria-label="
+                  isEquipped(mod.id)
+                    ? `Remove ${mod.name} from stack`
+                    : `Add ${mod.name} (${mod.role}) to stack`
+                "
+                class="tech-module-wrapper group inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 py-1 bg-transparent border-0 border-b transition-colors duration-200 cursor-pointer touch-manipulation select-none"
+                :class="
+                  isEquipped(mod.id)
+                    ? 'border-[#22201e] text-[#22201e] font-medium'
+                    : 'border-transparent text-[#22201e]/55 hover:text-[#22201e] hover:border-[#22201e]/50 font-normal'
+                "
+              >
+                <svg
+                  v-if="TECH_ICON_PATHS[mod.id]"
+                  :viewBox="TECH_ICON_PATHS[mod.id].viewBox"
+                  fill="currentColor"
+                  class="size-3.5 shrink-0 transition-opacity"
+                  :class="isEquipped(mod.id) ? 'opacity-90' : 'opacity-60 group-hover:opacity-100'"
+                  aria-hidden="true"
+                >
+                  <path v-for="(d, i) in TECH_ICON_PATHS[mod.id].paths" :key="i" :d="d" />
+                </svg>
+                <span class="font-sans text-sm sm:text-[15px] tracking-tight leading-none">
+                  {{ mod.name }}
+                </span>
+                <span
+                  class="font-mono text-[10px] leading-none transition-opacity"
+                  :class="
+                    isEquipped(mod.id)
+                      ? 'text-[#22201e]/45 group-hover:text-[#22201e]'
+                      : 'text-[#22201e]/30 opacity-0 group-hover:opacity-100'
+                  "
+                  aria-hidden="true"
+                >
+                  {{ isEquipped(mod.id) ? '×' : '+' }}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Unequipped Modules Flat Editorial Index -->
-        <div class="flex flex-wrap items-start gap-2 sm:gap-2.5 min-h-[96px] lg:min-h-[140px] py-1">
-          <button
-            v-for="mod in unequippedModules"
-            :key="mod.id"
-            type="button"
-            @click="handleToggleEquip(mod, $event)"
-            @mouseenter="hoveredModule = mod"
-            @mouseleave="hoveredModule = null"
-            @focus="hoveredModule = mod"
-            @blur="hoveredModule = null"
-            :aria-label="`Add ${mod.name} (${mod.role}) to stack`"
-            class="tech-module-wrapper group inline-flex items-center gap-2 min-h-[40px] sm:min-h-[38px] px-3 py-1.5 rounded-[6px] border border-[#22201e]/12 bg-[#f3f0e9]/80 hover:bg-[#eae5da] hover:border-[#22201e]/30 active:scale-[0.98] text-[#22201e] transition-all duration-150 cursor-pointer touch-manipulation select-none"
-          >
-            <svg
-              v-if="TECH_ICON_PATHS[mod.id]"
-              :viewBox="TECH_ICON_PATHS[mod.id].viewBox"
-              fill="currentColor"
-              class="size-3.5 shrink-0 text-[#22201e]/65 group-hover:text-[#22201e] transition-colors"
-              aria-hidden="true"
-            >
-              <path v-for="(d, i) in TECH_ICON_PATHS[mod.id].paths" :key="i" :d="d" />
-            </svg>
-            <span class="font-sans text-xs sm:text-[13px] font-medium tracking-tight leading-none">
-              {{ mod.name }}
-            </span>
-            <span
-              class="font-mono text-[11px] leading-none text-[#22201e]/30 group-hover:text-[#22201e]/75 transition-colors"
-              aria-hidden="true"
-            >
-              +
-            </span>
-          </button>
-
-          <p
-            v-if="unequippedModules.length === 0"
-            class="font-serif italic text-lg text-[#22201e]/55 py-6"
-          >
-            All modules in this category are assembled on the plinth.
-          </p>
-        </div>
-
         <!-- Contextual Inspector Line -->
-        <div class="pt-3 border-t border-[#22201e]/10 text-xs min-h-[28px] truncate">
+        <div class="text-xs min-h-[24px] truncate">
           <template v-if="hoveredModule">
             <span class="font-medium text-[#22201e]">{{ hoveredModule.name }}</span>
             <span class="text-[#22201e]/35 mx-1.5">—</span>
@@ -142,11 +111,11 @@
             </span>
           </template>
           <template v-else>
-            <span class="hidden sm:inline text-[#22201e]/55">
-              Click any module to stack it onto the plinth.
+            <span class="hidden sm:inline text-[#22201e]/50">
+              Click any tool to toggle it on the plinth.
             </span>
-            <span class="sm:hidden text-[#22201e]/55">
-              Tap any module to stack it onto the plinth above.
+            <span class="sm:hidden text-[#22201e]/50">
+              Tap any tool to toggle it on the plinth above.
             </span>
           </template>
         </div>
@@ -310,10 +279,8 @@
   import { useElementSize, useWindowSize } from '@vueuse/core';
   import gsap from 'gsap';
   import {
-    STACK_PRESETS,
     TECH_CATEGORIES,
     TECH_MODULES,
-    type TechCategory,
     type TechModule,
   } from '@/data/techStack';
   import {
@@ -328,10 +295,17 @@
   import { prefersReducedMotion } from '@/utils/motion';
   import TechModuleBlock from '@/components/ui/TechModuleBlock.vue';
 
-  const activeCategory = ref<'all' | TechCategory>('all');
   const equippedIds = ref<string[]>(['vue', 'typescript', 'tailwind', 'gsap']);
   const animatingBlocks = ref<Record<string, DOMRect>>({});
   const hoveredModule = ref<TechModule | null>(null);
+
+  const techGroups = TECH_CATEGORIES.filter((cat) => cat.id !== 'all').map((cat) => ({
+    id: cat.id,
+    label: cat.label,
+    modules: TECH_MODULES.filter((mod) => mod.category === cat.id),
+  }));
+
+  const isEquipped = (id: string) => equippedIds.value.includes(id);
 
   const pointerX = ref(50);
   const pointerY = ref(50);
@@ -352,14 +326,6 @@
     equippedIds.value
       .map((id) => TECH_MODULES.find((m) => m.id === id))
       .filter((m): m is TechModule => Boolean(m))
-  );
-
-  const unequippedModules = computed(() =>
-    TECH_MODULES.filter((m) => {
-      if (equippedIds.value.includes(m.id)) return false;
-      if (activeCategory.value === 'all') return true;
-      return m.category === activeCategory.value;
-    })
   );
 
   const packed = computed(() => packStackModules(equippedModules.value));
@@ -406,10 +372,6 @@
     );
   };
 
-  const isPresetActive = (ids: string[]) =>
-    ids.length === equippedIds.value.length &&
-    ids.every((id) => equippedIds.value.includes(id));
-
   const handleToggleEquip = (mod: TechModule, event: MouseEvent) => {
     hoveredModule.value = mod;
 
@@ -430,12 +392,6 @@
 
     equippedIds.value = [...equippedIds.value, mod.id];
     setTimeout(triggerPlinthImpact, 760);
-  };
-
-  const applyPreset = (ids: string[]) => {
-    animatingBlocks.value = {};
-    equippedIds.value = [...ids];
-    triggerPlinthImpact();
   };
 
   const clearStack = () => {
