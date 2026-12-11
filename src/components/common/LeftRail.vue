@@ -310,6 +310,17 @@
 
         <span class="text-white/20 text-xs hidden sm:inline">/</span>
 
+        <button
+          type="button"
+          @click="openStoryModal"
+          class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
+        >
+          <span class="border-b border-white/20 group-hover:border-white transition-colors">Interactive Story</span>
+          <span class="font-serif italic text-sm inline-block transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+        </button>
+
+        <span class="text-white/20 text-xs hidden sm:inline">/</span>
+
         <a
           href="/Ferrel_Rashad_Portfolio_Deck.pdf"
           download="Ferrel_Rashad_Portfolio_Deck.pdf"
@@ -383,6 +394,7 @@
     (e: 'navigate', sectionId: string): void;
     (e: 'openArchive'): void;
     (e: 'openColophon'): void;
+    (e: 'openStory'): void;
   }>();
 
   const clampedProgress = computed(() => Math.min(1, Math.max(0, props.progress ?? 0)));
@@ -396,6 +408,12 @@
   const openColophonModal = () => {
     closeMenu(() => {
       emit('openColophon');
+    });
+  };
+
+  const openStoryModal = () => {
+    closeMenu(() => {
+      emit('openStory');
     });
   };
 

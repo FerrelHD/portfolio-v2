@@ -96,8 +96,8 @@
       </div>
     </div>
 
-    <!-- Bottom Row: Beyond Engineering Note (Bottom Left) -->
-    <div class="flex items-end justify-between">
+    <!-- Bottom Row: Beyond Engineering Note (Bottom Left) & Interactive Story Trigger (Bottom Right) -->
+    <div class="flex items-end justify-between gap-4 flex-wrap">
       <div class="max-w-[340px] md:max-w-[480px] lg:max-w-[560px]">
         <div class="overflow-hidden">
           <p
@@ -107,6 +107,28 @@
             Beyond engineering: 3D modeling, game environments, and interactive graphics.
           </p>
         </div>
+      </div>
+
+      <div class="overflow-hidden">
+        <button
+          ref="storyTriggerEl"
+          type="button"
+          @click="emit('openStory')"
+          class="group inline-flex items-center gap-3 min-h-[44px] px-4 py-2 rounded-full border border-[#22201e]/20 hover:border-[#22201e] bg-[#22201e]/[0.03] hover:bg-[#22201e] text-[#22201e] hover:text-[#faf9f6] transition-all duration-300 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-[#22201e]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f6]"
+        >
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] opacity-65 group-hover:opacity-80">
+            COMIC · 3 CH
+          </span>
+          <span class="font-sans text-xs sm:text-sm font-medium tracking-wide">
+            Read My Story
+          </span>
+          <span
+            aria-hidden="true"
+            class="font-serif italic text-base leading-none transition-transform duration-300 group-hover:translate-x-1"
+          >
+            →
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -118,10 +140,15 @@
   import { ferrelPortrait } from '@/assets/images';
   import { prefersReducedMotion } from '@/utils/motion';
 
+  const emit = defineEmits<{
+    (e: 'openStory'): void;
+  }>();
+
   const chapterTitle = ref<HTMLElement | null>(null);
   const photoEl = ref<HTMLElement | null>(null);
   const photoImgEl = ref<HTMLElement | null>(null);
   const bottomNoteEl = ref<HTMLElement | null>(null);
+  const storyTriggerEl = ref<HTMLElement | null>(null);
 
   // Method to trigger masked reveal animation when slide enters view
   const revealSlide = () => {
@@ -181,6 +208,9 @@
     if (bottomNoteEl.value) {
       tl.to(bottomNoteEl.value, { yPercent: 0, duration: 1.0 }, 0.25);
     }
+    if (storyTriggerEl.value) {
+      tl.to(storyTriggerEl.value, { yPercent: 0, duration: 1.0 }, 0.3);
+    }
   };
 
   defineExpose({
@@ -192,6 +222,7 @@
     // Set initial hidden state
     if (chapterTitle.value) gsap.set(chapterTitle.value, { yPercent: 105 });
     if (bottomNoteEl.value) gsap.set(bottomNoteEl.value, { yPercent: 105 });
+    if (storyTriggerEl.value) gsap.set(storyTriggerEl.value, { yPercent: 105 });
     if (photoEl.value) gsap.set(photoEl.value, { y: 35, opacity: 0 });
     if (photoImgEl.value) gsap.set(photoImgEl.value, { scale: 1.25, yPercent: -8 });
 

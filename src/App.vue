@@ -12,6 +12,7 @@
     @navigate="handleNavigate"
     @openArchive="openArchive"
     @openColophon="openColophon"
+    @openStory="openStory"
   />
 
   <!-- Main Viewport Container (Desktop Horizontal Pinned Track, Mobile Vertical Stack) -->
@@ -31,7 +32,7 @@
         />
 
         <!-- Slide 1: Chapter I - Quick Intro (Light #faf9f6) -->
-        <aboutMe ref="aboutMeRef" />
+        <aboutMe ref="aboutMeRef" @openStory="openStory" />
 
         <!-- Slides 2, 3, 4, 5: Chapter II - 4 Project Slides (Light #faf9f6) -->
         <Works
@@ -80,6 +81,13 @@
     :isOpen="isColophonOpen"
     @close="closeColophon"
   />
+
+  <!-- Fullscreen Interactive Scroll Comic Story Modal -->
+  <StoryComicModal
+    :isOpen="isStoryOpen"
+    @close="closeStory"
+    @navigateContact="handleStoryNavigateContact"
+  />
 </template>
 
 <script setup lang="ts">
@@ -104,6 +112,9 @@
   );
   const ColophonModal = defineAsyncComponent(
     () => import('./components/common/ColophonModal.vue')
+  );
+  const StoryComicModal = defineAsyncComponent(
+    () => import('./components/common/StoryComicModal.vue')
   );
   import { useWindowSize } from '@vueuse/core';
   import gsap from 'gsap';
@@ -151,6 +162,13 @@
   const isArchiveOpen = ref(false);
   const activeCaseStudyId = ref<string | null>(null);
   const isColophonOpen = ref(false);
+  const isStoryOpen = ref(false);
+
+  const resumeLenisIfIdle = () => {
+    if (!isArchiveOpen.value && !activeCaseStudyId.value && !isColophonOpen.value && !isStoryOpen.value) {
+      lenis.start();
+    }
+  };
 
   const openArchive = () => {
     isArchiveOpen.value = true;
@@ -159,9 +177,7 @@
 
   const closeArchive = () => {
     isArchiveOpen.value = false;
-    if (!activeCaseStudyId.value && !isColophonOpen.value) {
-      lenis.start();
-    }
+    resumeLenisIfIdle();
   };
 
   const openColophon = () => {
@@ -174,9 +190,7 @@
 
   const closeColophon = () => {
     isColophonOpen.value = false;
-    if (!isArchiveOpen.value && !activeCaseStudyId.value) {
-      lenis.start();
-    }
+    resumeLenisIfIdle();
     if (window.location.hash === '#colophon') {
       history.pushState(
         '',
@@ -184,6 +198,31 @@
         window.location.pathname + window.location.search
       );
     }
+  };
+
+  const openStory = () => {
+    isStoryOpen.value = true;
+    lenis.stop();
+    if (window.location.hash !== '#story') {
+      window.location.hash = 'story';
+    }
+  };
+
+  const closeStory = () => {
+    isStoryOpen.value = false;
+    resumeLenisIfIdle();
+    if (window.location.hash === '#story') {
+      history.pushState(
+        '',
+        document.title,
+        window.location.pathname + window.location.search
+      );
+    }
+  };
+
+  const handleStoryNavigateContact = () => {
+    closeStory();
+    handleNavigate('contact');
   };
 
   const openCaseStudy = (projectId: string) => {
@@ -196,9 +235,7 @@
 
   const closeCaseStudy = () => {
     activeCaseStudyId.value = null;
-    if (!isArchiveOpen.value && !isColophonOpen.value) {
-      lenis.start();
-    }
+    resumeLenisIfIdle();
     if (window.location.hash.startsWith('#project/')) {
       history.pushState(
         '',
@@ -212,6 +249,11 @@
     const hash = window.location.hash;
     if (hash === '#colophon') {
       isColophonOpen.value = true;
+      isStoryOpen.value = false;
+      lenis.stop();
+    } else if (hash === '#story') {
+      isStoryOpen.value = true;
+      isColophonOpen.value = false;
       lenis.stop();
     } else if (hash.startsWith('#project/')) {
       const id = hash.replace('#project/', '');
@@ -223,12 +265,13 @@
       if (isColophonOpen.value) {
         isColophonOpen.value = false;
       }
+      if (isStoryOpen.value) {
+        isStoryOpen.value = false;
+      }
       if (activeCaseStudyId.value) {
         activeCaseStudyId.value = null;
       }
-      if (!isArchiveOpen.value) {
-        lenis.start();
-      }
+      resumeLenisIfIdle();
     }
   };
 
@@ -462,7 +505,7 @@
   };
 
   const handleKeyDown = (e: KeyboardEvent) => {
-    if (isArchiveOpen.value || activeCaseStudyId.value || isColophonOpen.value) return;
+    if (isArchiveOpen.value || activeCaseStudyId.value || isColophonOpen.value || isStoryOpen.value) return;
     if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
 
     const target = e.target as HTMLElement | null;
