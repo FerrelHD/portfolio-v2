@@ -95,6 +95,7 @@
                     />
                   </div>
                 </div>
+                <canvas class="isc-gl-canvas" data-isc-gl="" aria-hidden="true" />
                 <h2 class="isc-title" :aria-label="STORY_CONTENT.name">
                   <span
                     v-for="(ch, idx) in titleLetters"
@@ -179,6 +180,7 @@
                     </g>
                   </svg>
                 </div>
+                <canvas class="isc-gl-canvas" data-isc-gl="" aria-hidden="true" />
               </div>
               <p
                 v-for="idx in [2, 3]"
@@ -255,6 +257,7 @@
                     decoding="async"
                   />
                 </div>
+                <canvas class="isc-gl-canvas" data-isc-gl="" aria-hidden="true" />
                 <div class="isc-push-vignette" data-isc-vignette="" aria-hidden="true" />
               </div>
               <div class="isc-inset" data-isc-boot="" style="visibility: hidden">
@@ -359,6 +362,7 @@
     STORY_META,
     iscClamp,
     iscCover,
+    iscCoverNorm,
     iscDamp,
     iscEaseInOut,
     iscEaseOut,
@@ -370,6 +374,13 @@
     type CoverBox,
     type StoryImageMeta,
   } from '@/utils/storyComicMath';
+  import {
+    createPanelGLRenderer,
+    type FaceRenderParams,
+    type PanelGLRenderer,
+    type StepsRenderParams,
+    type WalkRenderParams,
+  } from '@/utils/storyComicWebGL';
 
   const FONT_HREF =
     'https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap';
@@ -507,22 +518,31 @@
     const still = prefersReducedMotion();
     const q = (el: Element, sel: string) => el.querySelector(sel) as HTMLElement;
 
+    const aFrame = q(A, '.isc-frame');
+    const bFrame = q(Bp, '.isc-frame');
+    const cFrame = q(C, '.isc-frame');
     const aCam = q(A, '.isc-cam');
     const bCam = q(Bp, '.isc-cam');
     const cCam = q(C, '.isc-cam');
-    const walkBg = q(A, '[data-isc-walk-bg]');
+    const walkBg = q(A, '[data-isc-walk-bg]') as HTMLImageElement;
     const dustSvg = q(A, '[data-isc-dust]');
     const walkFg = q(A, '[data-isc-walk-fg]');
+    const walkFgImg = q(walkFg, 'img') as HTMLImageElement;
     const lanternGlow = q(A, '[data-isc-lantern]');
-    const faceBg = q(Bp, '[data-isc-face-bg]');
-    const faceFg = q(Bp, '[data-isc-face-fg]');
+    const faceBg = q(Bp, '[data-isc-face-bg]') as HTMLImageElement;
+    const faceFg = q(Bp, '[data-isc-face-fg]') as HTMLImageElement;
     const sparksSvg = q(Bp, '[data-isc-sparks]');
     const starsSvg = q(C, '[data-isc-stars]');
     const moonWrap = q(C, '[data-isc-moon]');
+    const moonImg = q(moonWrap, 'img') as HTMLImageElement;
     const mistEl = q(C, '[data-isc-mist]');
+    const stepsBgImg = q(C, '[data-isc-steps-bg]') as HTMLImageElement;
     const discPulse = q(C, '[data-isc-pulse]');
-    const stepsWalker = q(C, '[data-isc-steps-walker]');
+    const stepsWalker = q(C, '[data-isc-steps-walker]') as HTMLImageElement;
     const vignette = q(C, '[data-isc-vignette]');
+    const aCanvas = q(aFrame, '[data-isc-gl]') as HTMLCanvasElement;
+    const bCanvas = q(bFrame, '[data-isc-gl]') as HTMLCanvasElement;
+    const cCanvas = q(cFrame, '[data-isc-gl]') as HTMLCanvasElement;
     const title = q(A, '.isc-title');
     const titleChars = Array.from(title.querySelectorAll('.isc-title-ch')) as HTMLElement[];
     const hand = q(A, '[data-isc-hand]');
@@ -555,6 +575,22 @@
     let last = t0;
     let rafId = 0;
     let disposed = false;
+
+    let glWalk: PanelGLRenderer<WalkRenderParams> | null = null;
+    let glFace: PanelGLRenderer<FaceRenderParams> | null = null;
+    let glSteps: PanelGLRenderer<StepsRenderParams> | null = null;
+
+    if (!still) {
+      glWalk = createPanelGLRenderer(aCanvas, 'walk', [walkBg, walkFgImg], () => {
+        if (!disposed) aFrame.classList.add('isc-gl-ready');
+      });
+      glFace = createPanelGLRenderer(bCanvas, 'face', [faceBg, faceFg], () => {
+        if (!disposed) bFrame.classList.add('isc-gl-ready');
+      });
+      glSteps = createPanelGLRenderer(cCanvas, 'steps', [moonImg, stepsBgImg, stepsWalker], () => {
+        if (!disposed) cFrame.classList.add('isc-gl-ready');
+      });
+    }
 
     const placeCaps = () => {
       const narrowB = W < tall.w + 2 * 280 + G * 2;
@@ -697,6 +733,12 @@
 
       outroEl.style.top = `${H * 0.34}px`;
       outroTitle.style.fontSize = `${Math.min(W * (portrait ? 0.095 : 0.058), H * 0.105)}px`;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      glWalk?.resize(wide.w, wide.h, dpr);
+      glFace?.resize(tall.w, tall.h, dpr);
+      glSteps?.resize(wide.w, wide.h, dpr);
+
       placeCaps();
       wakeLoop();
     };
@@ -757,30 +799,45 @@
           iscLerp(1.32, 1.14, iscEaseOut(iscSpan(intro, 0.05, 0.9))) -
           0.06 * iscEaseInOut(iscSpan(p, B.pullBack[0], B.pullBack[1])) +
           0.06 * iscSpan(p, B.pullBack[1], B.aOut[1]);
-        camTransform(aCam, WALK, wide.w, wide.h, zA, WALK.fx, WALK.fy);
-
-        const bgX = iscParallaxOffset(-ptrX, baseA.w * 0.01);
-        const bgY = iscParallaxOffset(-ptrY, baseA.h * 0.007);
-        walkBg.style.transform = `translate3d(${bgX.toFixed(2)}px,${bgY.toFixed(2)}px,0) scale(1.03)`;
-
-        const dustX = iscParallaxOffset(-ptrX, baseA.w * 0.014) + Math.sin(t * 0.25) * 10;
-        const dustY = iscParallaxOffset(-ptrY, baseA.h * 0.009) + Math.cos(t * 0.18) * 6;
-        dustSvg.style.transform = `translate3d(${dustX.toFixed(2)}px,${dustY.toFixed(2)}px,0)`;
-
         const walkScrollT = iscSpan(p, 0, B.aOut[1]);
-        const fgX = iscParallaxOffset(ptrX, baseA.w * 0.02);
-        const fgY =
-          iscParallaxOffset(ptrY, baseA.h * 0.011) +
-          walkScrollT * baseA.h * 0.018 +
-          Math.sin(t * 1.35) * 1.8;
-        const fgScale = 1 + 0.05 * walkScrollT;
-        const fgRot = Math.sin(t * 0.9) * 0.28;
-        walkFg.style.transform = `translate3d(${fgX.toFixed(2)}px,${fgY.toFixed(2)}px,0) scale(${fgScale.toFixed(4)}) rotate(${fgRot.toFixed(3)}deg)`;
 
-        const flicker = still ? 0.72 : 0.68 + 0.18 * Math.sin(t * 3.7) + 0.1 * Math.sin(t * 8.1);
-        const lanternScale = still ? 1 : 1 + 0.06 * Math.sin(t * 4.3);
-        lanternGlow.style.opacity = flicker.toFixed(3);
-        lanternGlow.style.transform = `translate(-50%,-50%) scale(${lanternScale.toFixed(4)})`;
+        if (
+          !glWalk?.render({
+            cover: iscCoverNorm(WALK.w, WALK.h, wide.w, wide.h, zA, WALK.fx, WALK.fy),
+            time: t,
+            ptrX,
+            ptrY,
+            scroll: walkScrollT,
+            reveal: iscEaseOut(iscSpan(intro, 0.04, 0.52)),
+            lanternX: STORY_META.LANTERN.x,
+            lanternY: STORY_META.LANTERN.y,
+            aspect: wide.w / Math.max(1, wide.h),
+          })
+        ) {
+          camTransform(aCam, WALK, wide.w, wide.h, zA, WALK.fx, WALK.fy);
+
+          const bgX = iscParallaxOffset(-ptrX, baseA.w * 0.01);
+          const bgY = iscParallaxOffset(-ptrY, baseA.h * 0.007);
+          walkBg.style.transform = `translate3d(${bgX.toFixed(2)}px,${bgY.toFixed(2)}px,0) scale(1.03)`;
+
+          const dustX = iscParallaxOffset(-ptrX, baseA.w * 0.014) + Math.sin(t * 0.25) * 10;
+          const dustY = iscParallaxOffset(-ptrY, baseA.h * 0.009) + Math.cos(t * 0.18) * 6;
+          dustSvg.style.transform = `translate3d(${dustX.toFixed(2)}px,${dustY.toFixed(2)}px,0)`;
+
+          const fgX = iscParallaxOffset(ptrX, baseA.w * 0.02);
+          const fgY =
+            iscParallaxOffset(ptrY, baseA.h * 0.011) +
+            walkScrollT * baseA.h * 0.018 +
+            Math.sin(t * 1.35) * 1.8;
+          const fgScale = 1 + 0.05 * walkScrollT;
+          const fgRot = Math.sin(t * 0.9) * 0.28;
+          walkFg.style.transform = `translate3d(${fgX.toFixed(2)}px,${fgY.toFixed(2)}px,0) scale(${fgScale.toFixed(4)}) rotate(${fgRot.toFixed(3)}deg)`;
+
+          const flicker = still ? 0.72 : 0.68 + 0.18 * Math.sin(t * 3.7) + 0.1 * Math.sin(t * 8.1);
+          const lanternScale = still ? 1 : 1 + 0.06 * Math.sin(t * 4.3);
+          lanternGlow.style.opacity = flicker.toFixed(3);
+          lanternGlow.style.transform = `translate(-50%,-50%) scale(${lanternScale.toFixed(4)})`;
+        }
       }
 
       titleChars.forEach((ch, i) => {
@@ -824,29 +881,44 @@
 
       if (faceK > 0 && bOut < 1) {
         const zB = iscLerp(2.1, 1.08, grow) + 0.06 * iscSpan(p, B.faceGrow[1], B.bOut[0]);
-        camTransform(bCam, FACE, tall.w, tall.h, zB, iscLerp(0.62, FACE.fx, grow), iscLerp(0.3, FACE.fy, grow));
-
-        const fBgX = iscParallaxOffset(-ptrX, baseB.w * 0.009, grow);
-        const fBgY = iscParallaxOffset(-ptrY, baseB.h * 0.007, grow);
-        faceBg.style.transform = `translate3d(${fBgX.toFixed(2)}px,${fBgY.toFixed(2)}px,0) scale(1.03)`;
-
+        const fxB = iscLerp(0.62, FACE.fx, grow);
+        const fyB = iscLerp(0.3, FACE.fy, grow);
         const bScrollT = iscSpan(p, B.faceGrow[0], B.bOut[0]);
-        const fFgX = iscClamp(
-          iscParallaxOffset(ptrX, baseB.w * 0.012, grow) + bScrollT * baseB.w * 0.006,
-          -baseB.w * 0.014,
-          baseB.w * 0.014,
-        );
-        const fFgY = iscClamp(
-          iscParallaxOffset(ptrY, baseB.h * 0.008, grow) + bScrollT * baseB.h * 0.006,
-          -baseB.h * 0.01,
-          baseB.h * 0.01,
-        );
-        const fFgScale = 1.07 + 0.03 * bScrollT + 0.006 * Math.sin(t * 1.1);
-        faceFg.style.transform = `translate3d(${fFgX.toFixed(2)}px,${fFgY.toFixed(2)}px,0) scale(${fFgScale.toFixed(4)})`;
 
-        const spX = iscParallaxOffset(ptrX, baseB.w * 0.022, grow) + Math.sin(t * 0.45) * 4;
-        const spY = iscParallaxOffset(ptrY, baseB.h * 0.015, grow) + Math.cos(t * 0.38) * 5;
-        sparksSvg.style.transform = `translate3d(${spX.toFixed(2)}px,${spY.toFixed(2)}px,0)`;
+        if (
+          !glFace?.render({
+            cover: iscCoverNorm(FACE.w, FACE.h, tall.w, tall.h, zB, fxB, fyB),
+            time: t,
+            ptrX,
+            ptrY,
+            scroll: bScrollT,
+            grow,
+            aspect: tall.w / Math.max(1, tall.h),
+          })
+        ) {
+          camTransform(bCam, FACE, tall.w, tall.h, zB, fxB, fyB);
+
+          const fBgX = iscParallaxOffset(-ptrX, baseB.w * 0.009, grow);
+          const fBgY = iscParallaxOffset(-ptrY, baseB.h * 0.007, grow);
+          faceBg.style.transform = `translate3d(${fBgX.toFixed(2)}px,${fBgY.toFixed(2)}px,0) scale(1.03)`;
+
+          const fFgX = iscClamp(
+            iscParallaxOffset(ptrX, baseB.w * 0.012, grow) + bScrollT * baseB.w * 0.006,
+            -baseB.w * 0.014,
+            baseB.w * 0.014,
+          );
+          const fFgY = iscClamp(
+            iscParallaxOffset(ptrY, baseB.h * 0.008, grow) + bScrollT * baseB.h * 0.006,
+            -baseB.h * 0.01,
+            baseB.h * 0.01,
+          );
+          const fFgScale = 1.07 + 0.03 * bScrollT + 0.006 * Math.sin(t * 1.1);
+          faceFg.style.transform = `translate3d(${fFgX.toFixed(2)}px,${fFgY.toFixed(2)}px,0) scale(${fFgScale.toFixed(4)})`;
+
+          const spX = iscParallaxOffset(ptrX, baseB.w * 0.022, grow) + Math.sin(t * 0.45) * 4;
+          const spY = iscParallaxOffset(ptrY, baseB.h * 0.015, grow) + Math.cos(t * 0.38) * 5;
+          sparksSvg.style.transform = `translate3d(${spX.toFixed(2)}px,${spY.toFixed(2)}px,0)`;
+        }
       }
 
       // Panel C: rises in, moon rises behind the monolith, camera pushes into crimson disc
@@ -861,52 +933,65 @@
       let cc: CoverBox = { x: 0, y: 0, w: baseC.w, h: baseC.h };
       if (cIn > 0) {
         const zC = 1.06 + 1.6 * push;
-        cc = camTransform(
-          cCam,
-          STEPS,
-          wide.w,
-          wide.h,
-          zC,
-          iscLerp(STEPS.fx, DISC.x, aim),
-          iscLerp(STEPS.fy, DISC.y, aim),
-        );
+        const aimFx = iscLerp(STEPS.fx, DISC.x, aim);
+        const aimFy = iscLerp(STEPS.fy, DISC.y, aim);
+        cc = iscCover(STEPS.w, STEPS.h, wide.w, wide.h, zC, aimFx, aimFy);
 
         const ptrWeightC = iscPointerFadeBeforeFlood(p);
-
-        const starsX = iscParallaxOffset(-ptrX, baseC.w * 0.014, ptrWeightC) + Math.sin(t * 0.2) * 8;
-        const starsY = iscParallaxOffset(-ptrY, baseC.h * 0.009, ptrWeightC) + Math.cos(t * 0.16) * 5;
-        starsSvg.style.transform = `translate3d(${starsX.toFixed(2)}px,${starsY.toFixed(2)}px,0)`;
-
         const rise = iscEaseOut(iscSpan(p, B.moonRise[0], B.moonRise[1]));
-        const moonPxX = iscParallaxOffset(-ptrX, baseC.w * 0.014, ptrWeightC);
-        const moonPxY = iscParallaxOffset(-ptrY, baseC.h * 0.009, ptrWeightC);
-        const moonRot = (t * 0.35) % 360;
-        moonWrap.style.transform = `translate3d(${(baseC.w * MOON.x + moonPxX).toFixed(2)}px,${(
-          baseC.h * MOON.y +
-          (1 - rise) * baseC.h * 0.62 +
-          moonPxY
-        ).toFixed(2)}px,0) rotate(${moonRot.toFixed(3)}deg)`;
-
-        const mistX = Math.sin(t * 0.32) * baseC.w * 0.025 + iscParallaxOffset(-ptrX, baseC.w * 0.008, ptrWeightC);
-        mistEl.style.transform = `translate3d(${mistX.toFixed(2)}px,0,0)`;
-
         const climbT = iscEaseInOut(iscSpan(p, B.cIn[0], B.flood[0]));
-        const walkerX =
-          -baseC.w * 0.0035 * climbT + iscParallaxOffset(ptrX, baseC.w * 0.016, ptrWeightC);
-        const walkerY =
-          -baseC.h * 0.024 * climbT +
-          iscParallaxOffset(ptrY, baseC.h * 0.009, ptrWeightC) +
-          Math.sin(t * 1.5) * 0.8;
-        const walkerScale = iscLerp(1, 0.91, climbT);
-        stepsWalker.style.transform = `translate3d(${walkerX.toFixed(2)}px,${walkerY.toFixed(2)}px,0) scale(${walkerScale.toFixed(4)})`;
-
         const floodPreviewFade = 1 - iscSpan(p, B.flood[0], B.flood[0] + 0.02);
-        const pulseBeat = still ? 0.25 : 0.2 + 0.25 * (0.5 + 0.5 * Math.sin(t * 2.4));
-        const pulseScale = still ? 1 : 1 + 0.14 * (0.5 + 0.5 * Math.sin(t * 2.4));
-        discPulse.style.opacity = (pulseBeat * floodPreviewFade).toFixed(3);
-        discPulse.style.transform = `scale(${pulseScale.toFixed(4)})`;
 
-        vignette.style.opacity = (iscSpan(pushT, 0.2, 1) * 0.55).toFixed(3);
+        if (
+          !glSteps?.render({
+            cover: iscCoverNorm(STEPS.w, STEPS.h, wide.w, wide.h, zC, aimFx, aimFy),
+            time: t,
+            ptrX,
+            ptrY,
+            ptrWeight: ptrWeightC,
+            moonRise: rise,
+            climb: climbT,
+            push: pushT,
+            floodFade: floodPreviewFade,
+            moonMeta: MOON,
+            discMeta: DISC,
+            aspect: wide.w / Math.max(1, wide.h),
+          })
+        ) {
+          camTransform(cCam, STEPS, wide.w, wide.h, zC, aimFx, aimFy);
+
+          const starsX = iscParallaxOffset(-ptrX, baseC.w * 0.014, ptrWeightC) + Math.sin(t * 0.2) * 8;
+          const starsY = iscParallaxOffset(-ptrY, baseC.h * 0.009, ptrWeightC) + Math.cos(t * 0.16) * 5;
+          starsSvg.style.transform = `translate3d(${starsX.toFixed(2)}px,${starsY.toFixed(2)}px,0)`;
+
+          const moonPxX = iscParallaxOffset(-ptrX, baseC.w * 0.014, ptrWeightC);
+          const moonPxY = iscParallaxOffset(-ptrY, baseC.h * 0.009, ptrWeightC);
+          const moonRot = (t * 0.35) % 360;
+          moonWrap.style.transform = `translate3d(${(baseC.w * MOON.x + moonPxX).toFixed(2)}px,${(
+            baseC.h * MOON.y +
+            (1 - rise) * baseC.h * 0.62 +
+            moonPxY
+          ).toFixed(2)}px,0) rotate(${moonRot.toFixed(3)}deg)`;
+
+          const mistX = Math.sin(t * 0.32) * baseC.w * 0.025 + iscParallaxOffset(-ptrX, baseC.w * 0.008, ptrWeightC);
+          mistEl.style.transform = `translate3d(${mistX.toFixed(2)}px,0,0)`;
+
+          const walkerX =
+            -baseC.w * 0.0035 * climbT + iscParallaxOffset(ptrX, baseC.w * 0.016, ptrWeightC);
+          const walkerY =
+            -baseC.h * 0.024 * climbT +
+            iscParallaxOffset(ptrY, baseC.h * 0.009, ptrWeightC) +
+            Math.sin(t * 1.5) * 0.8;
+          const walkerScale = iscLerp(1, 0.91, climbT);
+          stepsWalker.style.transform = `translate3d(${walkerX.toFixed(2)}px,${walkerY.toFixed(2)}px,0) scale(${walkerScale.toFixed(4)})`;
+
+          const pulseBeat = still ? 0.25 : 0.2 + 0.25 * (0.5 + 0.5 * Math.sin(t * 2.4));
+          const pulseScale = still ? 1 : 1 + 0.14 * (0.5 + 0.5 * Math.sin(t * 2.4));
+          discPulse.style.opacity = (pulseBeat * floodPreviewFade).toFixed(3);
+          discPulse.style.transform = `scale(${pulseScale.toFixed(4)})`;
+
+          vignette.style.opacity = (iscSpan(pushT, 0.2, 1) * 0.55).toFixed(3);
+        }
       }
 
       const bootK = iscEaseOut(iscSpan(p, B.bootIn[0], B.bootIn[1]));
@@ -1052,6 +1137,15 @@
         cancelAnimationFrame(rafId);
         rafId = 0;
       }
+      glWalk?.dispose();
+      glFace?.dispose();
+      glSteps?.dispose();
+      glWalk = null;
+      glFace = null;
+      glSteps = null;
+      aFrame.classList.remove('isc-gl-ready');
+      bFrame.classList.remove('isc-gl-ready');
+      cFrame.classList.remove('isc-gl-ready');
       ro.disconnect();
       scroller.removeEventListener('scroll', onScroll);
       stage.removeEventListener('pointermove', onPointerMove);
@@ -1277,6 +1371,24 @@
     top: 0;
     will-change: transform;
     backface-visibility: hidden;
+  }
+  .isc-gl-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .isc-frame.isc-gl-ready .isc-gl-canvas {
+    opacity: 1;
+  }
+  .isc-frame.isc-gl-ready .isc-cam,
+  .isc-frame.isc-gl-ready .isc-push-vignette {
+    visibility: hidden;
   }
   .isc-layer {
     position: absolute;
