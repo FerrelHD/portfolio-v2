@@ -43,11 +43,57 @@
               <div class="isc-frame">
                 <div class="isc-cam">
                   <img
-                    class="isc-img"
-                    src="/story/panel-walk.jpg"
+                    class="isc-img isc-layer"
+                    data-isc-walk-bg=""
+                    src="/story/panel-walk-bg.webp"
                     alt=""
                     decoding="async"
                   />
+                  <svg
+                    class="isc-layer isc-sky-dust"
+                    data-isc-dust=""
+                    viewBox="0 0 1536 1024"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="148" cy="112" r="1.4" fill="#f7f1e3" opacity="0.55" />
+                    <circle cx="284" cy="214" r="1.1" fill="#b58947" opacity="0.5" />
+                    <circle cx="390" cy="88" r="1.6" fill="#f7f1e3" opacity="0.45" />
+                    <circle cx="512" cy="176" r="1.0" fill="#f7f1e3" opacity="0.38" />
+                    <circle cx="640" cy="128" r="1.5" fill="#b58947" opacity="0.6" />
+                    <circle cx="748" cy="252" r="1.2" fill="#f7f1e3" opacity="0.4" />
+                    <circle cx="842" cy="96" r="1.4" fill="#f7f1e3" opacity="0.52" />
+                    <circle cx="964" cy="188" r="1.1" fill="#b58947" opacity="0.48" />
+                    <circle cx="1086" cy="134" r="1.7" fill="#f7f1e3" opacity="0.5" />
+                    <circle cx="1194" cy="238" r="1.2" fill="#f7f1e3" opacity="0.36" />
+                    <circle cx="1312" cy="108" r="1.5" fill="#b58947" opacity="0.55" />
+                    <circle cx="1418" cy="196" r="1.3" fill="#f7f1e3" opacity="0.44" />
+                    <circle cx="212" cy="342" r="1.1" fill="#f7f1e3" opacity="0.3" />
+                    <circle cx="446" cy="396" r="1.3" fill="#b58947" opacity="0.35" />
+                    <circle cx="692" cy="364" r="1.0" fill="#f7f1e3" opacity="0.32" />
+                    <circle cx="910" cy="328" r="1.4" fill="#f7f1e3" opacity="0.38" />
+                    <circle cx="1136" cy="382" r="1.2" fill="#b58947" opacity="0.4" />
+                    <circle cx="1364" cy="336" r="1.1" fill="#f7f1e3" opacity="0.34" />
+                    <circle cx="566" cy="468" r="1.0" fill="#b58947" opacity="0.28" />
+                    <circle cx="1014" cy="482" r="1.2" fill="#f7f1e3" opacity="0.28" />
+                  </svg>
+                  <div class="isc-layer isc-walk-fg" data-isc-walk-fg="">
+                    <img
+                      class="isc-img isc-layer"
+                      src="/story/panel-walk-fg.webp"
+                      alt=""
+                      decoding="async"
+                    />
+                    <div
+                      class="isc-lantern-glow"
+                      data-isc-lantern=""
+                      aria-hidden="true"
+                      :style="{
+                        left: `${STORY_META.LANTERN.x * 100}%`,
+                        top: `${STORY_META.LANTERN.y * 100}%`,
+                      }"
+                    />
+                  </div>
                 </div>
                 <h2 class="isc-title" :aria-label="STORY_CONTENT.name">
                   <span
@@ -94,11 +140,44 @@
               <div class="isc-frame" style="background: var(--isc-paper)">
                 <div class="isc-cam">
                   <img
-                    class="isc-img"
-                    src="/story/panel-face.jpg"
+                    class="isc-img isc-layer isc-face-bg"
+                    data-isc-face-bg=""
+                    src="/story/panel-face-bg.webp"
                     alt=""
                     decoding="async"
                   />
+                  <img
+                    class="isc-img isc-layer isc-face-fg"
+                    data-isc-face-fg=""
+                    src="/story/panel-face-fg.webp"
+                    alt=""
+                    decoding="async"
+                  />
+                  <svg
+                    class="isc-layer isc-sparks"
+                    data-isc-sparks=""
+                    viewBox="0 0 1024 1536"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <g fill="none" stroke="#b58947" stroke-linecap="round">
+                      <path d="M742 142 Q896 196 958 348" stroke-width="1.4" opacity="0.55" />
+                      <path d="M582 224 Q676 198 764 218" stroke-width="1.1" opacity="0.45" />
+                      <path d="M262 1068 Q304 1142 362 1178" stroke-width="1.2" opacity="0.48" />
+                      <path d="M736 1258 L848 1344 L944 1286" stroke-width="1.1" stroke-dasharray="6 8" opacity="0.52" />
+                    </g>
+                    <g fill="#b58947">
+                      <path class="isc-spark-star" style="--isc-d: 0s" d="M792 178 l3.5 10.5 l10.5 3.5 l-10.5 3.5 l-3.5 10.5 l-3.5 -10.5 l-10.5 -3.5 l10.5 -3.5 z" />
+                      <path class="isc-spark-star" style="--isc-d: 0.9s" d="M718 524 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 z" />
+                      <path class="isc-spark-star" style="--isc-d: 1.7s" d="M842 1218 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4 z" />
+                      <path class="isc-spark-star" style="--isc-d: 2.4s" d="M356 1126 l2.5 7.5 l7.5 2.5 l-7.5 2.5 l-2.5 7.5 l-2.5 -7.5 l-7.5 -2.5 l7.5 -2.5 z" />
+                      <circle class="isc-spark-dot" style="--isc-d: 0.4s" cx="638" cy="186" r="3" />
+                      <circle class="isc-spark-dot" style="--isc-d: 1.3s" cx="894" cy="248" r="2.6" />
+                      <circle class="isc-spark-dot" style="--isc-d: 2.1s" cx="272" cy="1078" r="2.8" />
+                      <circle class="isc-spark-dot" style="--isc-d: 0.7s" cx="748" cy="1268" r="3" />
+                      <circle class="isc-spark-dot" style="--isc-d: 1.9s" cx="932" cy="1294" r="2.4" />
+                    </g>
+                  </svg>
                 </div>
               </div>
               <p
@@ -127,21 +206,56 @@
             >
               <div class="isc-frame" style="background: var(--isc-night)">
                 <div class="isc-cam">
+                  <svg
+                    class="isc-layer isc-night-stars"
+                    data-isc-stars=""
+                    viewBox="0 0 1536 1024"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="128" cy="94" r="1.4" fill="#f7f1e3" opacity="0.58" />
+                    <circle cx="242" cy="186" r="1.1" fill="#b58947" opacity="0.5" />
+                    <circle cx="358" cy="74" r="1.5" fill="#f7f1e3" opacity="0.46" />
+                    <circle cx="486" cy="148" r="1.2" fill="#f7f1e3" opacity="0.42" />
+                    <circle cx="614" cy="82" r="1.3" fill="#b58947" opacity="0.54" />
+                    <circle cx="776" cy="118" r="1.5" fill="#f7f1e3" opacity="0.5" />
+                    <circle cx="924" cy="76" r="1.2" fill="#f7f1e3" opacity="0.46" />
+                    <circle cx="1056" cy="162" r="1.6" fill="#b58947" opacity="0.58" />
+                    <circle cx="1192" cy="98" r="1.3" fill="#f7f1e3" opacity="0.5" />
+                    <circle cx="1328" cy="196" r="1.4" fill="#f7f1e3" opacity="0.45" />
+                    <circle cx="1434" cy="118" r="1.1" fill="#b58947" opacity="0.52" />
+                    <circle cx="192" cy="316" r="1.2" fill="#f7f1e3" opacity="0.34" />
+                    <circle cx="422" cy="272" r="1.1" fill="#b58947" opacity="0.38" />
+                    <circle cx="1124" cy="294" r="1.3" fill="#f7f1e3" opacity="0.4" />
+                    <circle cx="1368" cy="342" r="1.2" fill="#b58947" opacity="0.36" />
+                  </svg>
+                  <div class="isc-moon-wrap" data-isc-moon="">
+                    <div class="isc-moon-halo" aria-hidden="true" />
+                    <img
+                      class="isc-img isc-layer"
+                      src="/story/moon.png"
+                      alt=""
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="isc-mist" data-isc-mist="" aria-hidden="true" />
                   <img
-                    class="isc-img"
-                    data-isc-moon=""
-                    src="/story/moon.png"
+                    class="isc-img isc-layer"
+                    data-isc-steps-bg=""
+                    src="/story/panel-steps-bg.webp"
                     alt=""
                     decoding="async"
                   />
+                  <div class="isc-disc-pulse" data-isc-pulse="" aria-hidden="true" />
                   <img
-                    class="isc-img"
-                    data-isc-steps=""
-                    src="/story/panel-steps.png"
+                    class="isc-img isc-layer isc-steps-walker"
+                    data-isc-steps-walker=""
+                    src="/story/panel-steps-walker.webp"
                     alt=""
                     decoding="async"
                   />
                 </div>
+                <div class="isc-push-vignette" data-isc-vignette="" aria-hidden="true" />
               </div>
               <div class="isc-inset" data-isc-boot="" style="visibility: hidden">
                 <img
@@ -249,6 +363,8 @@
     iscEaseInOut,
     iscEaseOut,
     iscLerp,
+    iscParallaxOffset,
+    iscPointerFadeBeforeFlood,
     iscSpan,
     iscTyped,
     type CoverBox,
@@ -394,10 +510,19 @@
     const aCam = q(A, '.isc-cam');
     const bCam = q(Bp, '.isc-cam');
     const cCam = q(C, '.isc-cam');
-    const aImg = q(A, '.isc-img');
-    const bImg = q(Bp, '.isc-img');
-    const cImg = q(C, '[data-isc-steps]');
-    const moon = q(C, '[data-isc-moon]');
+    const walkBg = q(A, '[data-isc-walk-bg]');
+    const dustSvg = q(A, '[data-isc-dust]');
+    const walkFg = q(A, '[data-isc-walk-fg]');
+    const lanternGlow = q(A, '[data-isc-lantern]');
+    const faceBg = q(Bp, '[data-isc-face-bg]');
+    const faceFg = q(Bp, '[data-isc-face-fg]');
+    const sparksSvg = q(Bp, '[data-isc-sparks]');
+    const starsSvg = q(C, '[data-isc-stars]');
+    const moonWrap = q(C, '[data-isc-moon]');
+    const mistEl = q(C, '[data-isc-mist]');
+    const discPulse = q(C, '[data-isc-pulse]');
+    const stepsWalker = q(C, '[data-isc-steps-walker]');
+    const vignette = q(C, '[data-isc-vignette]');
     const title = q(A, '.isc-title');
     const titleChars = Array.from(title.querySelectorAll('.isc-title-ch')) as HTMLElement[];
     const hand = q(A, '[data-isc-hand]');
@@ -415,10 +540,17 @@
     let portrait = false;
     let wide: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
     let tall: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
+    let baseA: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
+    let baseB: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
+    let baseC: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
     let insetW = 0;
 
     let target = 0;
     let p = 0;
+    let ptrTargetX = 0;
+    let ptrTargetY = 0;
+    let ptrX = 0;
+    let ptrY = 0;
     const t0 = performance.now();
     let last = t0;
     let rafId = 0;
@@ -472,7 +604,7 @@
           x = pw * 0.05;
           y = ph * 0.06 + fs * 1.08 + 10;
         }
-        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+        el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
       });
     };
 
@@ -515,6 +647,37 @@
         P.style.width = `${wide.w}px`;
         P.style.height = `${wide.h}px`;
       }
+      Bp.style.width = `${tall.w}px`;
+      Bp.style.height = `${tall.h}px`;
+      Bp.style.transformOrigin = '0 0';
+
+      // Set base camera sizes once in layout() so renderFrame uses pure GPU scale/translate3d
+      baseA = iscCover(WALK.w, WALK.h, wide.w, wide.h, 1, 0.5, 0.5);
+      baseB = iscCover(FACE.w, FACE.h, tall.w, tall.h, 1, 0.5, 0.5);
+      baseC = iscCover(STEPS.w, STEPS.h, wide.w, wide.h, 1, 0.5, 0.5);
+
+      for (const [camEl, base] of [
+        [aCam, baseA],
+        [bCam, baseB],
+        [cCam, baseC],
+      ] as [HTMLElement, CoverBox][]) {
+        camEl.style.width = `${base.w}px`;
+        camEl.style.height = `${base.h}px`;
+        camEl.style.transformOrigin = '0 0';
+      }
+
+      const moonSize = baseC.w * MOON.s;
+      moonWrap.style.width = `${moonSize}px`;
+      moonWrap.style.height = `${moonSize}px`;
+
+      const pulseSize = baseC.w * DISC.r * 2.5;
+      discPulse.style.width = `${pulseSize}px`;
+      discPulse.style.height = `${pulseSize}px`;
+      discPulse.style.left = `${(baseC.w * DISC.x).toFixed(2)}px`;
+      discPulse.style.top = `${(baseC.h * DISC.y).toFixed(2)}px`;
+      discPulse.style.marginLeft = `${(-pulseSize / 2).toFixed(2)}px`;
+      discPulse.style.marginTop = `${(-pulseSize / 2).toFixed(2)}px`;
+
       for (const [el, im] of [
         [hand, handImg],
         [boot, bootImg],
@@ -530,7 +693,7 @@
       const tw0 = title.getBoundingClientRect().width || 300;
       title.style.fontSize = `${Math.min((wide.w * (portrait ? 0.78 : 0.48) * 100) / tw0, wide.h * 0.28)}px`;
       const ts = parseFloat(title.style.fontSize);
-      title.style.transform = `translate3d(${(wide.w * 0.05).toFixed(1)}px,${(wide.h * 0.06 + ts * 0.08).toFixed(1)}px,0)`;
+      title.style.transform = `translate3d(${(wide.w * 0.05).toFixed(2)}px,${(wide.h * 0.06 + ts * 0.08).toFixed(2)}px,0)`;
 
       outroEl.style.top = `${H * 0.34}px`;
       outroTitle.style.fontSize = `${Math.min(W * (portrait ? 0.095 : 0.058), H * 0.105)}px`;
@@ -538,9 +701,8 @@
       wakeLoop();
     };
 
-    const cam = (
+    const camTransform = (
       camEl: HTMLElement,
-      img: HTMLElement,
       meta: StoryImageMeta,
       fw: number,
       fh: number,
@@ -549,33 +711,39 @@
       fy: number,
     ) => {
       const c = iscCover(meta.w, meta.h, fw, fh, z, fx, fy);
-      camEl.style.width = `${c.w}px`;
-      camEl.style.height = `${c.h}px`;
-      camEl.style.transform = `translate3d(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px,0)`;
-      img.style.width = `${c.w}px`;
-      img.style.height = `${c.h}px`;
+      camEl.style.transform = `translate3d(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px,0) scale(${z.toFixed(5)})`;
       return c;
     };
 
     const place = (el: HTMLElement, x: number, y: number, extra = '') => {
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)${extra}`;
+      el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)${extra}`;
     };
 
     const renderFrame = (now: number) => {
       rafId = 0;
       if (disposed || W <= 0 || H <= 0) return;
 
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
 
       const diff = Math.abs(target - p);
       if (still || diff < 0.0002) {
         p = target;
       } else {
-        p = p + (target - p) * iscDamp(dt, 0.18);
+        p = p + (target - p) * iscDamp(dt, 0.14);
       }
 
-      const intro = still ? 1 : iscClamp((now - t0) / 1000 / 2.2);
+      if (still || portrait) {
+        ptrX = 0;
+        ptrY = 0;
+      } else {
+        const kPtr = iscDamp(dt, 0.16);
+        ptrX = ptrX + (ptrTargetX - ptrX) * kPtr;
+        ptrY = ptrY + (ptrTargetY - ptrY) * kPtr;
+      }
+
+      const t = still ? 0 : (now - t0) / 1000;
+      const intro = still ? 1 : iscClamp(t / 2.2);
 
       // Panel A: opens like a page, camera pulls back off the walker
       const open = iscEaseOut(iscSpan(intro, 0.02, 0.4));
@@ -584,11 +752,36 @@
       place(A, wide.x, wide.y - aOut * (wide.y + wide.h + 40), ` rotateX(${(aOut * 32).toFixed(2)}deg)`);
       A.style.visibility = aOut >= 1 ? 'hidden' : 'visible';
 
-      const zA =
-        iscLerp(1.3, 1.12, iscEaseOut(iscSpan(intro, 0.05, 0.9))) -
-        0.12 * iscEaseInOut(iscSpan(p, B.pullBack[0], B.pullBack[1])) +
-        0.06 * iscSpan(p, B.pullBack[1], B.aOut[1]);
-      cam(aCam, aImg, WALK, wide.w, wide.h, zA, WALK.fx, WALK.fy);
+      if (aOut < 1) {
+        const zA =
+          iscLerp(1.32, 1.14, iscEaseOut(iscSpan(intro, 0.05, 0.9))) -
+          0.06 * iscEaseInOut(iscSpan(p, B.pullBack[0], B.pullBack[1])) +
+          0.06 * iscSpan(p, B.pullBack[1], B.aOut[1]);
+        camTransform(aCam, WALK, wide.w, wide.h, zA, WALK.fx, WALK.fy);
+
+        const bgX = iscParallaxOffset(-ptrX, baseA.w * 0.01);
+        const bgY = iscParallaxOffset(-ptrY, baseA.h * 0.007);
+        walkBg.style.transform = `translate3d(${bgX.toFixed(2)}px,${bgY.toFixed(2)}px,0) scale(1.03)`;
+
+        const dustX = iscParallaxOffset(-ptrX, baseA.w * 0.014) + Math.sin(t * 0.25) * 10;
+        const dustY = iscParallaxOffset(-ptrY, baseA.h * 0.009) + Math.cos(t * 0.18) * 6;
+        dustSvg.style.transform = `translate3d(${dustX.toFixed(2)}px,${dustY.toFixed(2)}px,0)`;
+
+        const walkScrollT = iscSpan(p, 0, B.aOut[1]);
+        const fgX = iscParallaxOffset(ptrX, baseA.w * 0.02);
+        const fgY =
+          iscParallaxOffset(ptrY, baseA.h * 0.011) +
+          walkScrollT * baseA.h * 0.018 +
+          Math.sin(t * 1.35) * 1.8;
+        const fgScale = 1 + 0.05 * walkScrollT;
+        const fgRot = Math.sin(t * 0.9) * 0.28;
+        walkFg.style.transform = `translate3d(${fgX.toFixed(2)}px,${fgY.toFixed(2)}px,0) scale(${fgScale.toFixed(4)}) rotate(${fgRot.toFixed(3)}deg)`;
+
+        const flicker = still ? 0.72 : 0.68 + 0.18 * Math.sin(t * 3.7) + 0.1 * Math.sin(t * 8.1);
+        const lanternScale = still ? 1 : 1 + 0.06 * Math.sin(t * 4.3);
+        lanternGlow.style.opacity = flicker.toFixed(3);
+        lanternGlow.style.transform = `translate(-50%,-50%) scale(${lanternScale.toFixed(4)})`;
+      }
 
       titleChars.forEach((ch, i) => {
         const k = iscEaseOut(iscSpan(intro, 0.3 + i * 0.05, 0.6 + i * 0.05));
@@ -605,12 +798,12 @@
       );
       hand.style.visibility = handK > 0 ? 'visible' : 'hidden';
 
-      // Panel B: the face inset grows into the vertical portrait panel
+      // Panel B: the face inset grows into the vertical portrait panel via pure GPU scale
       const faceK = iscEaseOut(iscSpan(p, B.faceIn[0], B.faceIn[1]));
       const grow = iscEaseInOut(iscSpan(p, B.faceGrow[0], B.faceGrow[1]));
       const bOut = iscEaseInOut(iscSpan(p, B.bOut[0], B.bOut[1]));
       const iw = insetW * 1.05;
-      const ih = iw * 1.25;
+      const scaleB = iscLerp(iw / tall.w, 1, grow);
       const ix =
         wide.x +
         wide.w -
@@ -620,21 +813,41 @@
       const iy = wide.y + wide.h * 0.36;
       const bx = iscLerp(ix, tall.x, grow);
       const by = iscLerp(iy, tall.y, grow) - bOut * (tall.y + tall.h + 40);
-      const bw = iscLerp(iw, tall.w, grow);
-      const bh = iscLerp(ih, tall.h, grow);
 
-      Bp.style.width = `${bw}px`;
-      Bp.style.height = `${bh}px`;
       place(
         Bp,
         bx,
         by,
-        ` rotate(${((1 - grow) * 3).toFixed(2)}deg) rotateX(${(bOut * 28).toFixed(2)}deg)`,
+        ` scale(${scaleB.toFixed(5)}) rotate(${((1 - grow) * 3).toFixed(2)}deg) rotateX(${(bOut * 28).toFixed(2)}deg)`,
       );
       Bp.style.visibility = faceK > 0 && bOut < 1 ? 'visible' : 'hidden';
 
-      const zB = iscLerp(2.1, 1.0, grow) + 0.05 * iscSpan(p, B.faceGrow[1], B.bOut[0]);
-      cam(bCam, bImg, FACE, bw, bh, zB, iscLerp(0.62, FACE.fx, grow), iscLerp(0.3, FACE.fy, grow));
+      if (faceK > 0 && bOut < 1) {
+        const zB = iscLerp(2.1, 1.08, grow) + 0.06 * iscSpan(p, B.faceGrow[1], B.bOut[0]);
+        camTransform(bCam, FACE, tall.w, tall.h, zB, iscLerp(0.62, FACE.fx, grow), iscLerp(0.3, FACE.fy, grow));
+
+        const fBgX = iscParallaxOffset(-ptrX, baseB.w * 0.009, grow);
+        const fBgY = iscParallaxOffset(-ptrY, baseB.h * 0.007, grow);
+        faceBg.style.transform = `translate3d(${fBgX.toFixed(2)}px,${fBgY.toFixed(2)}px,0) scale(1.03)`;
+
+        const bScrollT = iscSpan(p, B.faceGrow[0], B.bOut[0]);
+        const fFgX = iscClamp(
+          iscParallaxOffset(ptrX, baseB.w * 0.012, grow) + bScrollT * baseB.w * 0.006,
+          -baseB.w * 0.014,
+          baseB.w * 0.014,
+        );
+        const fFgY = iscClamp(
+          iscParallaxOffset(ptrY, baseB.h * 0.008, grow) + bScrollT * baseB.h * 0.006,
+          -baseB.h * 0.01,
+          baseB.h * 0.01,
+        );
+        const fFgScale = 1.07 + 0.03 * bScrollT + 0.006 * Math.sin(t * 1.1);
+        faceFg.style.transform = `translate3d(${fFgX.toFixed(2)}px,${fFgY.toFixed(2)}px,0) scale(${fFgScale.toFixed(4)})`;
+
+        const spX = iscParallaxOffset(ptrX, baseB.w * 0.022, grow) + Math.sin(t * 0.45) * 4;
+        const spY = iscParallaxOffset(ptrY, baseB.h * 0.015, grow) + Math.cos(t * 0.38) * 5;
+        sparksSvg.style.transform = `translate3d(${spX.toFixed(2)}px,${spY.toFixed(2)}px,0)`;
+      }
 
       // Panel C: rises in, moon rises behind the monolith, camera pushes into crimson disc
       const cIn = iscEaseOut(iscSpan(p, B.cIn[0], B.cIn[1]));
@@ -645,27 +858,56 @@
       place(C, wide.x, wide.y + (1 - cIn) * (H - wide.y + 40), ` rotateX(${((1 - cIn) * -18).toFixed(2)}deg)`);
       C.style.visibility = cIn > 0 ? 'visible' : 'hidden';
 
-      const zC = 1.0 + 1.6 * push;
-      const cc = cam(
-        cCam,
-        cImg,
-        STEPS,
-        wide.w,
-        wide.h,
-        zC,
-        iscLerp(STEPS.fx, DISC.x, aim),
-        iscLerp(STEPS.fy, DISC.y, aim),
-      );
+      let cc: CoverBox = { x: 0, y: 0, w: baseC.w, h: baseC.h };
+      if (cIn > 0) {
+        const zC = 1.06 + 1.6 * push;
+        cc = camTransform(
+          cCam,
+          STEPS,
+          wide.w,
+          wide.h,
+          zC,
+          iscLerp(STEPS.fx, DISC.x, aim),
+          iscLerp(STEPS.fy, DISC.y, aim),
+        );
 
-      // Mobile GPU guard: skip dynamic blur on portrait phones or reduced-motion
-      const blur = !portrait && !still ? iscSpan(pushT, 0.25, 1) * 7 : 0;
-      cImg.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : '';
-      moon.style.filter = cImg.style.filter;
+        const ptrWeightC = iscPointerFadeBeforeFlood(p);
 
-      const rise = iscEaseOut(iscSpan(p, B.moonRise[0], B.moonRise[1]));
-      moon.style.width = `${cc.w * MOON.s}px`;
-      moon.style.height = `${cc.w * MOON.s}px`;
-      place(moon, cc.w * MOON.x, cc.h * MOON.y + (1 - rise) * cc.h * 0.62);
+        const starsX = iscParallaxOffset(-ptrX, baseC.w * 0.014, ptrWeightC) + Math.sin(t * 0.2) * 8;
+        const starsY = iscParallaxOffset(-ptrY, baseC.h * 0.009, ptrWeightC) + Math.cos(t * 0.16) * 5;
+        starsSvg.style.transform = `translate3d(${starsX.toFixed(2)}px,${starsY.toFixed(2)}px,0)`;
+
+        const rise = iscEaseOut(iscSpan(p, B.moonRise[0], B.moonRise[1]));
+        const moonPxX = iscParallaxOffset(-ptrX, baseC.w * 0.014, ptrWeightC);
+        const moonPxY = iscParallaxOffset(-ptrY, baseC.h * 0.009, ptrWeightC);
+        const moonRot = (t * 0.35) % 360;
+        moonWrap.style.transform = `translate3d(${(baseC.w * MOON.x + moonPxX).toFixed(2)}px,${(
+          baseC.h * MOON.y +
+          (1 - rise) * baseC.h * 0.62 +
+          moonPxY
+        ).toFixed(2)}px,0) rotate(${moonRot.toFixed(3)}deg)`;
+
+        const mistX = Math.sin(t * 0.32) * baseC.w * 0.025 + iscParallaxOffset(-ptrX, baseC.w * 0.008, ptrWeightC);
+        mistEl.style.transform = `translate3d(${mistX.toFixed(2)}px,0,0)`;
+
+        const climbT = iscEaseInOut(iscSpan(p, B.cIn[0], B.flood[0]));
+        const walkerX =
+          -baseC.w * 0.0035 * climbT + iscParallaxOffset(ptrX, baseC.w * 0.016, ptrWeightC);
+        const walkerY =
+          -baseC.h * 0.024 * climbT +
+          iscParallaxOffset(ptrY, baseC.h * 0.009, ptrWeightC) +
+          Math.sin(t * 1.5) * 0.8;
+        const walkerScale = iscLerp(1, 0.91, climbT);
+        stepsWalker.style.transform = `translate3d(${walkerX.toFixed(2)}px,${walkerY.toFixed(2)}px,0) scale(${walkerScale.toFixed(4)})`;
+
+        const floodPreviewFade = 1 - iscSpan(p, B.flood[0], B.flood[0] + 0.02);
+        const pulseBeat = still ? 0.25 : 0.2 + 0.25 * (0.5 + 0.5 * Math.sin(t * 2.4));
+        const pulseScale = still ? 1 : 1 + 0.14 * (0.5 + 0.5 * Math.sin(t * 2.4));
+        discPulse.style.opacity = (pulseBeat * floodPreviewFade).toFixed(3);
+        discPulse.style.transform = `scale(${pulseScale.toFixed(4)})`;
+
+        vignette.style.opacity = (iscSpan(pushT, 0.2, 1) * 0.55).toFixed(3);
+      }
 
       const bootK = iscEaseOut(iscSpan(p, B.bootIn[0], B.bootIn[1]));
       place(
@@ -679,7 +921,7 @@
       );
       boot.style.visibility = bootK > 0 ? 'visible' : 'hidden';
 
-      // Crimson disc overlay floods the entire viewport
+      // Crimson disc overlay floods the entire viewport via GPU transform: scale()
       const flood = iscEaseInOut(iscSpan(p, B.flood[0], B.flood[1]));
       if (cIn >= 1 && p >= B.flood[0]) {
         const cx = wide.x + cc.x + DISC.x * cc.w;
@@ -693,9 +935,7 @@
             Math.hypot(W - cx, H - cy),
           ) + 4;
         const r = iscLerp(r0, far, flood);
-        disc.style.width = `${r * 2}px`;
-        disc.style.height = `${r * 2}px`;
-        place(disc, cx - r, cy - r);
+        disc.style.transform = `translate3d(${cx.toFixed(2)}px,${cy.toFixed(2)}px,0) scale(${(r / 500).toFixed(5)})`;
         disc.style.visibility = 'visible';
       } else {
         disc.style.visibility = 'hidden';
@@ -703,7 +943,7 @@
 
       const oi = iscEaseOut(iscSpan(p, B.outro[0], B.outro[1]));
       outroEl.style.opacity = String(oi);
-      outroEl.style.transform = `translate3d(0,${((1 - oi) * 24).toFixed(1)}px,0)`;
+      outroEl.style.transform = `translate3d(0,${((1 - oi) * 24).toFixed(2)}px,0)`;
       outroEl.style.visibility = oi > 0 ? 'visible' : 'hidden';
       outroEl.style.pointerEvents = oi > 0.5 ? 'auto' : 'none';
       root.style.setProperty('--isc-ink-ui', flood >= 0.72 ? 'var(--isc-cream)' : 'var(--isc-ink)');
@@ -713,12 +953,12 @@
         const span = typedRefs[i];
         if (!el || !span) return;
         const [a, b] = B.cap[i];
-        let t = iscSpan(p, a, b);
-        if (i === 0) t = Math.max(t, iscSpan(intro, 0.55, 1));
-        if (i === 2 || i === 3) t = grow >= 1 ? t : 0;
+        let tCap = iscSpan(p, a, b);
+        if (i === 0) tCap = Math.max(tCap, iscSpan(intro, 0.55, 1));
+        if (i === 2 || i === 3) tCap = grow >= 1 ? tCap : 0;
 
         const text = STORY_CONTENT.captions[i] || '';
-        const n = iscTyped(text.length, t);
+        const n = iscTyped(text.length, tCap);
         if (span.dataset.n !== String(n)) {
           span.dataset.n = String(n);
           if (span.firstChild) {
@@ -729,9 +969,9 @@
         }
         const caret = span.nextElementSibling as HTMLElement | null;
         if (caret) {
-          caret.style.display = !still && t > 0 && t < 1 ? 'inline-block' : 'none';
+          caret.style.display = !still && tCap > 0 && tCap < 1 ? 'inline-block' : 'none';
         }
-        el.style.visibility = t > 0 ? 'visible' : 'hidden';
+        el.style.visibility = tCap > 0 ? 'visible' : 'hidden';
       });
 
       if (chRef.value) {
@@ -748,15 +988,15 @@
         );
       }
 
-      // Pause rAF loop once intro has completed and scroll damping has settled
-      const settled = intro >= 1 && Math.abs(target - p) < 0.0002;
-      if (!settled && !disposed) {
+      // Pause rAF when reduced-motion settles or tab is hidden; otherwise sustain smooth ambient/pointer loop
+      const settled = still && intro >= 1 && Math.abs(target - p) < 0.0002;
+      if (!settled && !disposed && !document.hidden) {
         rafId = requestAnimationFrame(renderFrame);
       }
     };
 
     const wakeLoop = () => {
-      if (disposed || rafId) return;
+      if (disposed || rafId || document.hidden) return;
       last = performance.now();
       rafId = requestAnimationFrame(renderFrame);
     };
@@ -767,10 +1007,37 @@
       wakeLoop();
     };
 
+    const onPointerMove = (e: PointerEvent) => {
+      if (still || portrait || e.pointerType !== 'mouse' || W <= 0 || H <= 0) return;
+      ptrTargetX = iscClamp((e.clientX / W) * 2 - 1, -1, 1);
+      ptrTargetY = iscClamp((e.clientY / H) * 2 - 1, -1, 1);
+      wakeLoop();
+    };
+
+    const onPointerLeave = () => {
+      ptrTargetX = 0;
+      ptrTargetY = 0;
+      wakeLoop();
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        wakeLoop();
+      }
+    };
+
     scroller.scrollTop = 0;
     const ro = new ResizeObserver(layout);
     ro.observe(stage);
     scroller.addEventListener('scroll', onScroll, { passive: true });
+    stage.addEventListener('pointermove', onPointerMove, { passive: true });
+    stage.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
     layout();
     if (document.fonts) {
       document.fonts.ready.then(() => {
@@ -787,6 +1054,9 @@
       }
       ro.disconnect();
       scroller.removeEventListener('scroll', onScroll);
+      stage.removeEventListener('pointermove', onPointerMove);
+      stage.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   };
 
@@ -988,6 +1258,8 @@
     left: 0;
     top: 0;
     transform-origin: 50% 0%;
+    will-change: transform;
+    backface-visibility: hidden;
   }
   .isc-frame {
     position: absolute;
@@ -1003,6 +1275,123 @@
     position: absolute;
     left: 0;
     top: 0;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .isc-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .isc-walk-fg {
+    transform-origin: 53% 82%;
+  }
+  .isc-face-fg {
+    transform-origin: 50% 60%;
+  }
+  .isc-steps-walker {
+    transform-origin: 41% 92%;
+  }
+  .isc-lantern-glow {
+    position: absolute;
+    width: 18%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle,
+      rgba(255, 224, 152, 0.72) 0%,
+      rgba(181, 137, 71, 0.42) 34%,
+      rgba(181, 137, 71, 0) 72%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .isc-spark-star,
+  .isc-spark-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: isc-twinkle 3.4s ease-in-out var(--isc-d, 0s) infinite;
+  }
+  @keyframes isc-twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.82);
+    }
+    50% {
+      opacity: 0.95;
+      transform: scale(1.16);
+    }
+  }
+  .isc-moon-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .isc-moon-halo {
+    position: absolute;
+    inset: -32%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(247, 241, 227, 0.22) 0%,
+      rgba(181, 137, 71, 0.08) 46%,
+      rgba(22, 20, 18, 0) 74%
+    );
+    pointer-events: none;
+  }
+  .isc-mist {
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    top: 38%;
+    height: 30%;
+    background: radial-gradient(
+      ellipse at 50% 55%,
+      rgba(242, 236, 225, 0.22) 0%,
+      rgba(242, 236, 225, 0.08) 48%,
+      rgba(22, 20, 18, 0) 76%
+    );
+    opacity: 0.45;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .isc-disc-pulse {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(140, 35, 24, 0.55) 0%,
+      rgba(140, 35, 24, 0.24) 48%,
+      rgba(140, 35, 24, 0) 76%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .isc-push-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 49% 44%,
+      rgba(22, 20, 18, 0) 24%,
+      rgba(22, 20, 18, 0.65) 68%,
+      rgba(12, 10, 9, 0.92) 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    will-change: opacity;
   }
   .isc-img {
     position: absolute;
@@ -1080,10 +1469,16 @@
     position: absolute;
     left: 0;
     top: 0;
+    width: 1000px;
+    height: 1000px;
+    margin: -500px 0 0 -500px;
     border-radius: 50%;
     background: var(--isc-red);
     z-index: 40;
     pointer-events: none;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    backface-visibility: hidden;
   }
   .isc-outro {
     position: absolute;
@@ -1182,7 +1577,9 @@
     border: 0;
   }
   @media (prefers-reduced-motion: reduce) {
-    .isc-caret {
+    .isc-caret,
+    .isc-spark-star,
+    .isc-spark-dot {
       animation: none;
     }
     .isc-cta,
