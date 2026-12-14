@@ -286,45 +286,45 @@
     </div>
 
     <!-- Bottom Row: Left Archive Link & Colophon, Right Social Links -->
-    <div class="shrink-0 pt-3 md:pt-3.5 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-2.5 md:gap-4">
-      <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+    <div class="shrink-0 pt-3 md:pt-3.5 border-t border-white/10 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-2.5 md:gap-3 xl:gap-6">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:gap-x-5 lg:gap-x-3 2xl:gap-x-4">
         <button
           type="button"
           @click="openArchiveModal"
-          class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
+          class="group inline-flex items-center gap-1.5 whitespace-nowrap text-xs 2xl:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
         >
           <span class="border-b border-white/20 group-hover:border-white transition-colors">All Works Archive ({{ totalArchiveCount }})</span>
           <span class="font-serif italic text-sm inline-block transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
         </button>
 
-        <span class="text-white/20 text-xs hidden sm:inline">/</span>
+        <span aria-hidden="true" class="text-white/20 text-xs hidden lg:inline select-none">/</span>
 
         <button
           type="button"
           @click="openColophonModal"
-          class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
+          class="group inline-flex items-center gap-1.5 whitespace-nowrap text-xs 2xl:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
         >
           <span class="border-b border-white/20 group-hover:border-white transition-colors">Colophon & Specs</span>
           <span class="font-serif italic text-sm inline-block transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
         </button>
 
-        <span class="text-white/20 text-xs hidden sm:inline">/</span>
+        <span aria-hidden="true" class="text-white/20 text-xs hidden lg:inline select-none">/</span>
 
         <button
           type="button"
           @click="openStoryModal"
-          class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
+          class="group inline-flex items-center gap-1.5 whitespace-nowrap text-xs 2xl:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
         >
           <span class="border-b border-white/20 group-hover:border-white transition-colors">Interactive Story</span>
           <span class="font-serif italic text-sm inline-block transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
         </button>
 
-        <span class="text-white/20 text-xs hidden sm:inline">/</span>
+        <span aria-hidden="true" class="text-white/20 text-xs hidden lg:inline select-none">/</span>
 
         <a
           href="/Ferrel_Rashad_Portfolio_Deck.pdf"
           download="Ferrel_Rashad_Portfolio_Deck.pdf"
-          class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
+          class="group inline-flex items-center gap-1.5 whitespace-nowrap text-xs 2xl:text-sm font-sans font-medium uppercase tracking-wider text-[#faf9f6]/75 hover:text-white transition-colors cursor-pointer min-h-[38px] md:min-h-0"
           aria-label="Download Portfolio Deck PDF"
         >
           <span class="border-b border-white/20 group-hover:border-white transition-colors">Portfolio Deck (PDF)</span>
@@ -332,16 +332,16 @@
         </a>
       </div>
 
-      <div class="overflow-hidden p-1 -m-1">
+      <div class="shrink-0 overflow-hidden p-1 -m-1">
         <div
           ref="socialLinks"
-          class="flex flex-wrap items-center justify-start md:justify-end gap-5 sm:gap-7 text-xs sm:text-sm font-sans font-medium text-[#faf9f6]/70 will-change-transform"
+          class="flex flex-nowrap items-center justify-start xl:justify-end gap-5 sm:gap-6 2xl:gap-7 text-xs 2xl:text-sm font-sans font-medium text-[#faf9f6]/70 will-change-transform"
         >
           <a
             href="https://github.com/FerrelHD"
             target="_blank"
             rel="noreferrer"
-            class="hover:text-white transition-colors min-h-[44px] inline-flex items-center"
+            class="hover:text-white transition-colors whitespace-nowrap min-h-[44px] md:min-h-0 inline-flex items-center"
           >
             GitHub
           </a>
@@ -349,13 +349,13 @@
             href="https://www.linkedin.com/in/ferrel-rashad/"
             target="_blank"
             rel="noreferrer"
-            class="hover:text-white transition-colors min-h-[44px] inline-flex items-center"
+            class="hover:text-white transition-colors whitespace-nowrap min-h-[44px] md:min-h-0 inline-flex items-center"
           >
             LinkedIn
           </a>
           <a
             href="mailto:ferrelrashadakeyla2014@gmail.com"
-            class="hover:text-white transition-colors min-h-[44px] inline-flex items-center"
+            class="hover:text-white transition-colors whitespace-nowrap min-h-[44px] md:min-h-0 inline-flex items-center"
           >
             Email
           </a>
