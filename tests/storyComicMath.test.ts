@@ -69,7 +69,7 @@ describe('storyComicMath', () => {
     assert.ok(zoomedIn.w > zoomedOut.w && zoomedIn.h > zoomedOut.h);
   });
 
-  it('maintains valid ordered scroll beat intervals and six aligned captions', () => {
+  it('maintains valid ordered scroll beat intervals and ten aligned captions', () => {
     const scalarBeats = [
       ISC_BEATS.pullBack,
       ISC_BEATS.handIn,
@@ -77,6 +77,12 @@ describe('storyComicMath', () => {
       ISC_BEATS.aOut,
       ISC_BEATS.faceGrow,
       ISC_BEATS.bOut,
+      ISC_BEATS.dIn,
+      ISC_BEATS.dDrift,
+      ISC_BEATS.dOut,
+      ISC_BEATS.eIn,
+      ISC_BEATS.ePush,
+      ISC_BEATS.eOut,
       ISC_BEATS.cIn,
       ISC_BEATS.moonRise,
       ISC_BEATS.bootIn,
@@ -89,30 +95,31 @@ describe('storyComicMath', () => {
       assert.ok(a >= 0 && a < b && b <= 1, `Invalid beat [${a}, ${b}]`);
     }
 
-    assert.equal(ISC_BEATS.cap.length, 6);
+    assert.equal(ISC_BEATS.cap.length, 10);
     for (const [a, b] of ISC_BEATS.cap) {
       assert.ok(a >= 0 && a < b && b <= 1, `Invalid caption beat [${a}, ${b}]`);
     }
 
-    assert.equal(STORY_CONTENT.captions.length, 6);
+    assert.equal(STORY_CONTENT.captions.length, 10);
     for (const cap of STORY_CONTENT.captions) {
       assert.ok(cap.trim().length > 10);
     }
   });
 
-  it('bounds parallax offsets and damps Panel III pointer parallax before flood', () => {
+  it('bounds parallax offsets and damps final-panel pointer parallax before flood', () => {
     assert.equal(iscParallaxOffset(5, 24), 24);
     assert.equal(iscParallaxOffset(-5, 24), -24);
     assert.equal(iscParallaxOffset(0.5, 20, 0.5), 5);
     assert.equal(iscParallaxOffset(0.8, 20, 0), 0);
 
+    const fadeStart = ISC_BEATS.flood[0] - 0.06;
     assert.equal(iscPointerFadeBeforeFlood(0.5), 1);
-    assert.equal(iscPointerFadeBeforeFlood(0.76), 1);
-    const mid = iscPointerFadeBeforeFlood((0.76 + ISC_BEATS.flood[0]) / 2);
+    assert.equal(iscPointerFadeBeforeFlood(fadeStart), 1);
+    const mid = iscPointerFadeBeforeFlood((fadeStart + ISC_BEATS.flood[0]) / 2);
     assert.ok(mid > 0 && mid < 1);
     assert.ok(Math.abs(mid - 0.5) < 1e-6);
     assert.equal(iscPointerFadeBeforeFlood(ISC_BEATS.flood[0]), 0);
-    assert.equal(iscPointerFadeBeforeFlood(0.95), 0);
+    assert.equal(iscPointerFadeBeforeFlood(0.99), 0);
   });
 
   it('keeps iscCoverNorm mapped UV corners inside [0, 1] for WebGL sampling', () => {

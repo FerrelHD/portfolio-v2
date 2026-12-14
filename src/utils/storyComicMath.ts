@@ -36,36 +36,55 @@ export const iscTyped = (len: number, t: number): number => Math.round(len * isc
 
 /** Scroll beats as fractions of the total track; exits complete before the next entrance. */
 export const ISC_BEATS = {
-  pullBack: [0, 0.1],
+  pullBack: [0, 0.06],
   cap: [
-    [0, 0.05],
-    [0.19, 0.25],
-    [0.42, 0.47],
-    [0.47, 0.53],
-    [0.68, 0.73],
-    [0.75, 0.8],
+    [0, 0.03],
+    [0.11, 0.155],
+    [0.255, 0.295],
+    [0.3, 0.345],
+    [0.46, 0.5],
+    [0.51, 0.55],
+    [0.655, 0.695],
+    [0.7, 0.738],
+    [0.83, 0.865],
+    [0.875, 0.905],
   ],
-  handIn: [0.07, 0.13],
-  faceIn: [0.14, 0.2],
-  aOut: [0.28, 0.38],
-  faceGrow: [0.3, 0.42],
-  bOut: [0.55, 0.61],
-  cIn: [0.6, 0.68],
-  moonRise: [0.61, 0.74],
-  bootIn: [0.71, 0.77],
-  push: [0.8, 0.93],
-  flood: [0.88, 0.95],
-  outro: [0.94, 0.995],
+  handIn: [0.04, 0.08],
+  faceIn: [0.085, 0.125],
+  aOut: [0.175, 0.23],
+  faceGrow: [0.185, 0.255],
+  bOut: [0.365, 0.415],
+  dIn: [0.405, 0.455],
+  dDrift: [0.45, 0.57],
+  dOut: [0.565, 0.61],
+  eIn: [0.6, 0.65],
+  ePush: [0.645, 0.745],
+  eOut: [0.742, 0.785],
+  cIn: [0.775, 0.825],
+  moonRise: [0.785, 0.875],
+  bootIn: [0.85, 0.885],
+  push: [0.9, 0.965],
+  flood: [0.935, 0.978],
+  outro: [0.97, 0.998],
 } as const;
 
 /** Image dimensions and measured focal/overlay coordinates in normalized image fractions. */
 export const STORY_META = {
   WALK: { w: 1536, h: 1024, fx: 0.55, fy: 0.7 } satisfies StoryImageMeta,
   FACE: { w: 1024, h: 1536, fx: 0.6, fy: 0.34 } satisfies StoryImageMeta,
+  BRIDGE: { w: 1536, h: 1024, fx: 0.45, fy: 0.64 } satisfies StoryImageMeta,
+  GATE: { w: 1536, h: 1024, fx: 0.5, fy: 0.68 } satisfies StoryImageMeta,
   STEPS: { w: 1536, h: 1024, fx: 0.5, fy: 0.62 } satisfies StoryImageMeta,
   MOON: { x: 0.388869, y: 0.083633, s: 0.24 },
   DISC: { x: 0.489365, y: 0.440377, r: 0.047119 },
   LANTERN: { x: 0.605389, y: 0.76609 },
+  WALK_FOOT: { x: 0.550679, y: 0.881836 },
+  BRIDGE_LANTERN: { x: 0.402506, y: 0.717313 },
+  BRIDGE_FOOT: { x: 0.343736, y: 0.852539 },
+  GATE_LANTERN: { x: 0.531337, y: 0.872141 },
+  GATE_BEACON: { x: 0.49966, y: 0.585643 },
+  GATE_FOOT: { x: 0.497614, y: 0.957031 },
+  STEPS_FOOT: { x: 0.410256, y: 0.939453 },
 } as const;
 
 export const STORY_CONTENT = {
@@ -75,6 +94,10 @@ export const STORY_CONTENT = {
     'So I open the editor and start sketching in logic and ink.',
     'Then the spark arrives — somewhere between precision and imagination.',
     "I'm Ferrel. I craft fluid web systems, 3D worlds, and interactive stories from Depok.",
+    'Architecture meets craft — bridging raw prototypes into living worlds.',
+    'Every line of code, every frame, every interaction built to endure.',
+    'Through noise, latency, and endless iteration — only what matters survives.',
+    'Beyond the threshold, a single crimson signal begins to burn.',
     'Commit by commit, pixel by pixel — the craft takes shape in the dark.',
     'Until one clear red signal is all that remains in focus.',
   ],
@@ -127,6 +150,6 @@ export function iscCoverNorm(
   };
 }
 
-/** Smoothly damp Panel III pointer parallax to 0 before the crimson disc flood begins. */
+/** Smoothly damp final-panel pointer parallax to 0 before the crimson disc flood begins. */
 export const iscPointerFadeBeforeFlood = (p: number): number =>
-  1 - iscEaseInOut(iscSpan(p, 0.76, ISC_BEATS.flood[0]));
+  1 - iscEaseInOut(iscSpan(p, ISC_BEATS.flood[0] - 0.06, ISC_BEATS.flood[0]));
