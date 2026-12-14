@@ -10,6 +10,8 @@ import {
   iscEaseInOut,
   iscEaseOut,
   iscLerp,
+  iscParallaxOffset,
+  iscPointerFadeBeforeFlood,
   iscSpan,
   iscTyped,
 } from '../src/utils/storyComicMath.ts';
@@ -95,5 +97,20 @@ describe('storyComicMath', () => {
     for (const cap of STORY_CONTENT.captions) {
       assert.ok(cap.trim().length > 10);
     }
+  });
+
+  it('bounds parallax offsets and damps Panel III pointer parallax before flood', () => {
+    assert.equal(iscParallaxOffset(5, 24), 24);
+    assert.equal(iscParallaxOffset(-5, 24), -24);
+    assert.equal(iscParallaxOffset(0.5, 20, 0.5), 5);
+    assert.equal(iscParallaxOffset(0.8, 20, 0), 0);
+
+    assert.equal(iscPointerFadeBeforeFlood(0.5), 1);
+    assert.equal(iscPointerFadeBeforeFlood(0.76), 1);
+    const mid = iscPointerFadeBeforeFlood((0.76 + ISC_BEATS.flood[0]) / 2);
+    assert.ok(mid > 0 && mid < 1);
+    assert.ok(Math.abs(mid - 0.5) < 1e-6);
+    assert.equal(iscPointerFadeBeforeFlood(ISC_BEATS.flood[0]), 0);
+    assert.equal(iscPointerFadeBeforeFlood(0.95), 0);
   });
 });

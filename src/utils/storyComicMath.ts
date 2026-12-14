@@ -65,6 +65,7 @@ export const STORY_META = {
   STEPS: { w: 1536, h: 1024, fx: 0.5, fy: 0.62 } satisfies StoryImageMeta,
   MOON: { x: 0.388869, y: 0.083633, s: 0.24 },
   DISC: { x: 0.489365, y: 0.440377, r: 0.047119 },
+  LANTERN: { x: 0.605389, y: 0.76609 },
 } as const;
 
 export const STORY_CONTENT = {
@@ -102,3 +103,11 @@ export function iscCover(
   const y = iscClamp(fh / 2 - fy * h, fh - h, 0);
   return { x, y, w, h };
 }
+
+/** Compute bounded pixel parallax offset from normalized input [-1, 1] and weight [0, 1]. */
+export const iscParallaxOffset = (norm: number, maxPx: number, weight = 1): number =>
+  iscClamp(norm, -1, 1) * maxPx * iscClamp(weight);
+
+/** Smoothly damp Panel III pointer parallax to 0 before the crimson disc flood begins. */
+export const iscPointerFadeBeforeFlood = (p: number): number =>
+  1 - iscEaseInOut(iscSpan(p, 0.76, ISC_BEATS.flood[0]));
