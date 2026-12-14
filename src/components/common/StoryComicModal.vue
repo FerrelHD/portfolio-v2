@@ -29,7 +29,7 @@
         tabindex="0"
         aria-label="Scroll to read interactive comic"
       >
-        <div ref="trackRef" class="isc-track" style="height: 650%">
+        <div ref="trackRef" class="isc-track" style="height: 1050%">
           <div ref="stageRef" class="isc-stage">
             <div class="isc-grain" aria-hidden="true" />
 
@@ -39,6 +39,7 @@
               class="isc-panel"
               role="img"
               aria-label="Panel one: a cloaked engineer carrying an ochre lantern walks across a cracked geometric plain under a black sky"
+              style="z-index: 6"
             >
               <div class="isc-frame">
                 <div class="isc-cam">
@@ -198,13 +199,99 @@
               </p>
             </div>
 
-            <!-- Panel III: The Steps & Monolith (Moon rises behind transparent sky) -->
+            <!-- Panel III: The Astral Bridge -->
+            <div
+              ref="dRef"
+              class="isc-panel"
+              role="img"
+              aria-label="Panel three: the cloaked traveller crosses a cracked stone bridge overlooking a misty chasm toward distant monolithic spires"
+              style="visibility: hidden; z-index: 9"
+            >
+              <div class="isc-frame">
+                <div class="isc-cam">
+                  <img
+                    class="isc-img isc-layer"
+                    data-isc-bridge-bg=""
+                    src="/story/panel-bridge-bg.webp"
+                    alt=""
+                    decoding="async"
+                  />
+                  <img
+                    class="isc-img isc-layer"
+                    data-isc-bridge-fg=""
+                    src="/story/panel-bridge-fg.webp"
+                    alt=""
+                    decoding="async"
+                  />
+                </div>
+                <canvas class="isc-gl-canvas" data-isc-gl="" aria-hidden="true" />
+              </div>
+              <p
+                v-for="idx in [4, 5]"
+                :key="idx"
+                :ref="(el) => setCapRef(idx, el as HTMLParagraphElement | null)"
+                class="isc-cap"
+                style="visibility: hidden"
+              >
+                <span class="isc-sr">{{ STORY_CONTENT.captions[idx] }}</span>
+                <span class="isc-ghost" aria-hidden="true">{{ STORY_CONTENT.captions[idx] }}</span>
+                <span aria-hidden="true">
+                  <span :ref="(el) => setTypedRef(idx, el as HTMLSpanElement | null)" />
+                  <i class="isc-caret" />
+                </span>
+              </p>
+            </div>
+
+            <!-- Panel IV: The Twin Pillars Gate -->
+            <div
+              ref="eRef"
+              class="isc-panel"
+              role="img"
+              aria-label="Panel four: the traveller walks between colossal weathered stone pillars toward a distant glowing crimson rift"
+              style="visibility: hidden; z-index: 10"
+            >
+              <div class="isc-frame">
+                <div class="isc-cam">
+                  <img
+                    class="isc-img isc-layer"
+                    data-isc-gate-bg=""
+                    src="/story/panel-gate-bg.webp"
+                    alt=""
+                    decoding="async"
+                  />
+                  <img
+                    class="isc-img isc-layer"
+                    data-isc-gate-fg=""
+                    src="/story/panel-gate-fg.webp"
+                    alt=""
+                    decoding="async"
+                  />
+                </div>
+                <canvas class="isc-gl-canvas" data-isc-gl="" aria-hidden="true" />
+              </div>
+              <p
+                v-for="idx in [6, 7]"
+                :key="idx"
+                :ref="(el) => setCapRef(idx, el as HTMLParagraphElement | null)"
+                class="isc-cap"
+                style="visibility: hidden"
+              >
+                <span class="isc-sr">{{ STORY_CONTENT.captions[idx] }}</span>
+                <span class="isc-ghost" aria-hidden="true">{{ STORY_CONTENT.captions[idx] }}</span>
+                <span aria-hidden="true">
+                  <span :ref="(el) => setTypedRef(idx, el as HTMLSpanElement | null)" />
+                  <i class="isc-caret" />
+                </span>
+              </p>
+            </div>
+
+            <!-- Panel V: The Steps & Monolith (Moon rises behind transparent sky) -->
             <div
               ref="cRef"
               class="isc-panel"
               role="img"
-              aria-label="Panel three: the traveller climbs stone steps toward a dark monolith with a crimson disc under a rising moon"
-              style="visibility: hidden; z-index: 9"
+              aria-label="Panel five: the traveller climbs stone steps toward a dark monolith with a crimson disc under a rising moon"
+              style="visibility: hidden; z-index: 11"
             >
               <div class="isc-frame" style="background: var(--isc-night)">
                 <div class="isc-cam">
@@ -269,7 +356,7 @@
                 />
               </div>
               <p
-                v-for="idx in [4, 5]"
+                v-for="idx in [8, 9]"
                 :key="idx"
                 :ref="(el) => setCapRef(idx, el as HTMLParagraphElement | null)"
                 class="isc-cap"
@@ -311,34 +398,19 @@
               </div>
             </div>
 
-            <!-- Top Navigation Chrome -->
+            <!-- Minimal Floating Close Control -->
             <header class="isc-nav">
-              <span class="isc-brand hidden sm:inline-block">
-                PROLOGUE // INTERACTIVE STORY
-              </span>
-
-              <div class="isc-nav-right">
-                <span ref="chRef" class="isc-ch">Ch. I / III</span>
-                <button
-                  type="button"
-                  class="isc-cta"
-                  @click="handleGoContact"
-                >
-                  {{ STORY_CONTENT.ctaLabel }}
-                </button>
-                <span class="isc-esc hidden md:inline-block">ESC</span>
-                <button
-                  ref="closeBtn"
-                  type="button"
-                  class="isc-close group"
-                  aria-label="Close interactive story comic"
-                  @click="handleClose"
-                >
-                  <span class="inline-block transition-transform duration-300 group-hover:rotate-90 leading-none">
-                    ✕
-                  </span>
-                </button>
-              </div>
+              <button
+                ref="closeBtn"
+                type="button"
+                class="isc-close group"
+                aria-label="Close interactive story comic"
+                @click="handleClose"
+              >
+                <span class="inline-block transition-transform duration-300 group-hover:rotate-90 leading-none">
+                  ✕
+                </span>
+              </button>
             </header>
 
             <span ref="hintRef" class="isc-hint" aria-hidden="true" style="opacity: 0">
@@ -376,7 +448,9 @@
   } from '@/utils/storyComicMath';
   import {
     createPanelGLRenderer,
+    type BridgeRenderParams,
     type FaceRenderParams,
+    type GateRenderParams,
     type PanelGLRenderer,
     type StepsRenderParams,
     type WalkRenderParams,
@@ -402,10 +476,11 @@
   const stageRef = ref<HTMLElement | null>(null);
   const aRef = ref<HTMLElement | null>(null);
   const bRef = ref<HTMLElement | null>(null);
+  const dRef = ref<HTMLElement | null>(null);
+  const eRef = ref<HTMLElement | null>(null);
   const cRef = ref<HTMLElement | null>(null);
   const discRef = ref<HTMLElement | null>(null);
   const outroRef = ref<HTMLElement | null>(null);
-  const chRef = ref<HTMLElement | null>(null);
   const hintRef = ref<HTMLElement | null>(null);
   const closeBtn = ref<HTMLButtonElement | null>(null);
 
@@ -509,20 +584,26 @@
     const stage = stageRef.value;
     const A = aRef.value;
     const Bp = bRef.value;
+    const D = dRef.value;
+    const E = eRef.value;
     const C = cRef.value;
     const disc = discRef.value;
     const outroEl = outroRef.value;
 
-    if (!root || !scroller || !track || !stage || !A || !Bp || !C || !disc || !outroEl) return;
+    if (!root || !scroller || !track || !stage || !A || !Bp || !D || !E || !C || !disc || !outroEl) return;
 
     const still = prefersReducedMotion();
     const q = (el: Element, sel: string) => el.querySelector(sel) as HTMLElement;
 
     const aFrame = q(A, '.isc-frame');
     const bFrame = q(Bp, '.isc-frame');
+    const dFrame = q(D, '.isc-frame');
+    const eFrame = q(E, '.isc-frame');
     const cFrame = q(C, '.isc-frame');
     const aCam = q(A, '.isc-cam');
     const bCam = q(Bp, '.isc-cam');
+    const dCam = q(D, '.isc-cam');
+    const eCam = q(E, '.isc-cam');
     const cCam = q(C, '.isc-cam');
     const walkBg = q(A, '[data-isc-walk-bg]') as HTMLImageElement;
     const dustSvg = q(A, '[data-isc-dust]');
@@ -532,6 +613,10 @@
     const faceBg = q(Bp, '[data-isc-face-bg]') as HTMLImageElement;
     const faceFg = q(Bp, '[data-isc-face-fg]') as HTMLImageElement;
     const sparksSvg = q(Bp, '[data-isc-sparks]');
+    const bridgeBg = q(D, '[data-isc-bridge-bg]') as HTMLImageElement;
+    const bridgeFg = q(D, '[data-isc-bridge-fg]') as HTMLImageElement;
+    const gateBg = q(E, '[data-isc-gate-bg]') as HTMLImageElement;
+    const gateFg = q(E, '[data-isc-gate-fg]') as HTMLImageElement;
     const starsSvg = q(C, '[data-isc-stars]');
     const moonWrap = q(C, '[data-isc-moon]');
     const moonImg = q(moonWrap, 'img') as HTMLImageElement;
@@ -542,6 +627,8 @@
     const vignette = q(C, '[data-isc-vignette]');
     const aCanvas = q(aFrame, '[data-isc-gl]') as HTMLCanvasElement;
     const bCanvas = q(bFrame, '[data-isc-gl]') as HTMLCanvasElement;
+    const dCanvas = q(dFrame, '[data-isc-gl]') as HTMLCanvasElement;
+    const eCanvas = q(eFrame, '[data-isc-gl]') as HTMLCanvasElement;
     const cCanvas = q(cFrame, '[data-isc-gl]') as HTMLCanvasElement;
     const title = q(A, '.isc-title');
     const titleChars = Array.from(title.querySelectorAll('.isc-title-ch')) as HTMLElement[];
@@ -551,7 +638,23 @@
     const bootImg = q(boot, 'img');
     const outroTitle = q(outroEl, '.isc-outro-t');
 
-    const { WALK, FACE, STEPS, MOON, DISC } = STORY_META;
+    const {
+      WALK,
+      FACE,
+      BRIDGE,
+      GATE,
+      STEPS,
+      MOON,
+      DISC,
+      LANTERN,
+      WALK_FOOT,
+      BRIDGE_LANTERN,
+      BRIDGE_FOOT,
+      GATE_LANTERN,
+      GATE_BEACON,
+      GATE_FOOT,
+      STEPS_FOOT,
+    } = STORY_META;
     const B = ISC_BEATS;
 
     let W = 0;
@@ -562,6 +665,8 @@
     let tall: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
     let baseA: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
     let baseB: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
+    let baseD: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
+    let baseE: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
     let baseC: CoverBox = { x: 0, y: 0, w: 0, h: 0 };
     let insetW = 0;
 
@@ -578,6 +683,8 @@
 
     let glWalk: PanelGLRenderer<WalkRenderParams> | null = null;
     let glFace: PanelGLRenderer<FaceRenderParams> | null = null;
+    let glBridge: PanelGLRenderer<BridgeRenderParams> | null = null;
+    let glGate: PanelGLRenderer<GateRenderParams> | null = null;
     let glSteps: PanelGLRenderer<StepsRenderParams> | null = null;
 
     if (!still) {
@@ -586,6 +693,12 @@
       });
       glFace = createPanelGLRenderer(bCanvas, 'face', [faceBg, faceFg], () => {
         if (!disposed) bFrame.classList.add('isc-gl-ready');
+      });
+      glBridge = createPanelGLRenderer(dCanvas, 'bridge', [bridgeBg, bridgeFg], () => {
+        if (!disposed) dFrame.classList.add('isc-gl-ready');
+      });
+      glGate = createPanelGLRenderer(eCanvas, 'gate', [gateBg, gateFg], () => {
+        if (!disposed) eFrame.classList.add('isc-gl-ready');
       });
       glSteps = createPanelGLRenderer(cCanvas, 'steps', [moonImg, stepsBgImg, stepsWalker], () => {
         if (!disposed) cFrame.classList.add('isc-gl-ready');
@@ -603,6 +716,10 @@
         narrowB
           ? { p: Bp, l: null, t: null, r: 0.05, b: 0.05, mw: 0.8 }
           : { p: Bp, l: null, t: null, r: -0.04, b: 0.16, mw: 0.62, outside: 'right' },
+        { p: D, l: 0.04, t: 0.06, r: null, b: null, mw: portrait ? 0.58 : 0.33 },
+        { p: D, l: null, t: null, r: 0.04, b: 0.06, mw: portrait ? 0.58 : 0.33 },
+        { p: E, l: 0.04, t: 0.06, r: null, b: null, mw: portrait ? 0.56 : 0.31 },
+        { p: E, l: null, t: null, r: 0.04, b: 0.06, mw: portrait ? 0.56 : 0.31 },
         { p: C, l: 0.04, t: 0.06, r: null, b: null, mw: portrait ? 0.5 : 0.28 },
         { p: C, l: 0.04, t: null, r: null, b: 0.06, mw: portrait ? 0.5 : 0.3 },
       ] as {
@@ -653,10 +770,10 @@
       G = W < 640 ? 16 : 32;
       portrait = W < H * 0.9;
       root.style.setProperty('--isc-g', `${G}px`);
-      track.style.height = `${H * 6.5}px`;
+      track.style.height = `${H * 10.5}px`;
 
-      const top = 64;
-      const bottom = W < 640 ? 44 : 40;
+      const top = 28;
+      const bottom = W < 640 ? 32 : 28;
       const aw = W - G * 2;
       const ah = H - top - bottom;
 
@@ -679,7 +796,7 @@
       insetW = Math.max(92, Math.min(wide.w * (portrait ? 0.3 : 0.2), 230));
       root.style.setProperty('--isc-cap-fs', `${W < 640 ? 12 : W < 1100 ? 13 : 14}px`);
 
-      for (const P of [A, C]) {
+      for (const P of [A, D, E, C]) {
         P.style.width = `${wide.w}px`;
         P.style.height = `${wide.h}px`;
       }
@@ -687,14 +804,17 @@
       Bp.style.height = `${tall.h}px`;
       Bp.style.transformOrigin = '0 0';
 
-      // Set base camera sizes once in layout() so renderFrame uses pure GPU scale/translate3d
       baseA = iscCover(WALK.w, WALK.h, wide.w, wide.h, 1, 0.5, 0.5);
       baseB = iscCover(FACE.w, FACE.h, tall.w, tall.h, 1, 0.5, 0.5);
+      baseD = iscCover(BRIDGE.w, BRIDGE.h, wide.w, wide.h, 1, 0.5, 0.5);
+      baseE = iscCover(GATE.w, GATE.h, wide.w, wide.h, 1, 0.5, 0.5);
       baseC = iscCover(STEPS.w, STEPS.h, wide.w, wide.h, 1, 0.5, 0.5);
 
       for (const [camEl, base] of [
         [aCam, baseA],
         [bCam, baseB],
+        [dCam, baseD],
+        [eCam, baseE],
         [cCam, baseC],
       ] as [HTMLElement, CoverBox][]) {
         camEl.style.width = `${base.w}px`;
@@ -737,6 +857,8 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       glWalk?.resize(wide.w, wide.h, dpr);
       glFace?.resize(tall.w, tall.h, dpr);
+      glBridge?.resize(wide.w, wide.h, dpr);
+      glGate?.resize(wide.w, wide.h, dpr);
       glSteps?.resize(wide.w, wide.h, dpr);
 
       placeCaps();
@@ -791,7 +913,13 @@
       const open = iscEaseOut(iscSpan(intro, 0.02, 0.4));
       const aOut = iscEaseInOut(iscSpan(p, B.aOut[0], B.aOut[1]));
       A.style.clipPath = open < 1 ? `inset(0 0 ${((1 - open) * 100).toFixed(2)}% 0)` : '';
-      place(A, wide.x, wide.y - aOut * (wide.y + wide.h + 40), ` rotateX(${(aOut * 32).toFixed(2)}deg)`);
+      place(
+        A,
+        wide.x,
+        wide.y - aOut * (wide.y + wide.h + 40),
+        ` scale(${(1 - aOut * 0.06).toFixed(4)}) rotateX(${(aOut * 32).toFixed(2)}deg)`,
+      );
+      A.style.opacity = String(1 - aOut * 0.18);
       A.style.visibility = aOut >= 1 ? 'hidden' : 'visible';
 
       if (aOut < 1) {
@@ -809,8 +937,10 @@
             ptrY,
             scroll: walkScrollT,
             reveal: iscEaseOut(iscSpan(intro, 0.04, 0.52)),
-            lanternX: STORY_META.LANTERN.x,
-            lanternY: STORY_META.LANTERN.y,
+            lanternX: LANTERN.x,
+            lanternY: LANTERN.y,
+            footX: WALK_FOOT.x,
+            footY: WALK_FOOT.y,
             aspect: wide.w / Math.max(1, wide.h),
           })
         ) {
@@ -875,8 +1005,9 @@
         Bp,
         bx,
         by,
-        ` scale(${scaleB.toFixed(5)}) rotate(${((1 - grow) * 3).toFixed(2)}deg) rotateX(${(bOut * 28).toFixed(2)}deg)`,
+        ` scale(${(scaleB * (1 - bOut * 0.05)).toFixed(5)}) rotate(${((1 - grow) * 3).toFixed(2)}deg) rotateX(${(bOut * 28).toFixed(2)}deg)`,
       );
+      Bp.style.opacity = String(1 - bOut * 0.18);
       Bp.style.visibility = faceK > 0 && bOut < 1 ? 'visible' : 'hidden';
 
       if (faceK > 0 && bOut < 1) {
@@ -921,7 +1052,81 @@
         }
       }
 
-      // Panel C: rises in, moon rises behind the monolith, camera pushes into crimson disc
+      // Panel III (D): The Astral Bridge
+      const dIn = iscEaseOut(iscSpan(p, B.dIn[0], B.dIn[1]));
+      const dDriftT = iscEaseInOut(iscSpan(p, B.dDrift[0], B.dDrift[1]));
+      const dOut = iscEaseInOut(iscSpan(p, B.dOut[0], B.dOut[1]));
+      place(
+        D,
+        wide.x,
+        wide.y + (1 - dIn) * (H - wide.y + 40) - dOut * (wide.y + wide.h + 40),
+        ` scale(${(1 - dOut * 0.06).toFixed(4)}) rotateX(${((1 - dIn) * -16 + dOut * 28).toFixed(2)}deg)`,
+      );
+      D.style.opacity = String(1 - dOut * 0.18);
+      D.style.visibility = dIn > 0 && dOut < 1 ? 'visible' : 'hidden';
+
+      if (dIn > 0 && dOut < 1) {
+        const zD = 1.06 + 0.12 * dDriftT;
+        const fxD = iscLerp(BRIDGE.fx, 0.56, dDriftT);
+        if (
+          !glBridge?.render({
+            cover: iscCoverNorm(BRIDGE.w, BRIDGE.h, wide.w, wide.h, zD, fxD, BRIDGE.fy),
+            time: t,
+            ptrX,
+            ptrY,
+            scroll: dDriftT,
+            reveal: iscEaseOut(iscSpan(dIn, 0.1, 0.95)),
+            lanternX: BRIDGE_LANTERN.x,
+            lanternY: BRIDGE_LANTERN.y,
+            footX: BRIDGE_FOOT.x,
+            footY: BRIDGE_FOOT.y,
+            aspect: wide.w / Math.max(1, wide.h),
+          })
+        ) {
+          camTransform(dCam, BRIDGE, wide.w, wide.h, zD, fxD, BRIDGE.fy);
+        }
+      }
+
+      // Panel IV (E): The Twin Pillars Gate
+      const eIn = iscEaseOut(iscSpan(p, B.eIn[0], B.eIn[1]));
+      const ePushT = iscEaseInOut(iscSpan(p, B.ePush[0], B.ePush[1]));
+      const eOut = iscEaseInOut(iscSpan(p, B.eOut[0], B.eOut[1]));
+      place(
+        E,
+        wide.x,
+        wide.y + (1 - eIn) * (H - wide.y + 40) - eOut * (wide.y + wide.h + 40),
+        ` scale(${(1 - eOut * 0.06).toFixed(4)}) rotateX(${((1 - eIn) * -16 + eOut * 28).toFixed(2)}deg)`,
+      );
+      E.style.opacity = String(1 - eOut * 0.18);
+      E.style.visibility = eIn > 0 && eOut < 1 ? 'visible' : 'hidden';
+
+      if (eIn > 0 && eOut < 1) {
+        const zE = 1.06 + 0.22 * ePushT;
+        const fxE = iscLerp(GATE.fx, GATE_BEACON.x, ePushT);
+        const fyE = iscLerp(GATE.fy, GATE_BEACON.y + 0.06, ePushT);
+        if (
+          !glGate?.render({
+            cover: iscCoverNorm(GATE.w, GATE.h, wide.w, wide.h, zE, fxE, fyE),
+            time: t,
+            ptrX,
+            ptrY,
+            scroll: ePushT,
+            reveal: iscEaseOut(iscSpan(eIn, 0.1, 0.95)),
+            push: ePushT,
+            lanternX: GATE_LANTERN.x,
+            lanternY: GATE_LANTERN.y,
+            beaconX: GATE_BEACON.x,
+            beaconY: GATE_BEACON.y,
+            footX: GATE_FOOT.x,
+            footY: GATE_FOOT.y,
+            aspect: wide.w / Math.max(1, wide.h),
+          })
+        ) {
+          camTransform(eCam, GATE, wide.w, wide.h, zE, fxE, fyE);
+        }
+      }
+
+      // Panel V (C): rises in, moon rises behind the monolith, camera pushes into crimson disc
       const cIn = iscEaseOut(iscSpan(p, B.cIn[0], B.cIn[1]));
       const pushT = iscSpan(p, B.push[0], B.push[1]);
       const push = pushT * pushT;
@@ -955,6 +1160,8 @@
             floodFade: floodPreviewFade,
             moonMeta: MOON,
             discMeta: DISC,
+            footX: STEPS_FOOT.x,
+            footY: STEPS_FOOT.y,
             aspect: wide.w / Math.max(1, wide.h),
           })
         ) {
@@ -1041,6 +1248,9 @@
         let tCap = iscSpan(p, a, b);
         if (i === 0) tCap = Math.max(tCap, iscSpan(intro, 0.55, 1));
         if (i === 2 || i === 3) tCap = grow >= 1 ? tCap : 0;
+        if (i === 4 || i === 5) tCap = dIn >= 0.65 ? tCap : 0;
+        if (i === 6 || i === 7) tCap = eIn >= 0.65 ? tCap : 0;
+        if (i === 8 || i === 9) tCap = cIn >= 0.65 ? tCap : 0;
 
         const text = STORY_CONTENT.captions[i] || '';
         const n = iscTyped(text.length, tCap);
@@ -1058,14 +1268,6 @@
         }
         el.style.visibility = tCap > 0 ? 'visible' : 'hidden';
       });
-
-      if (chRef.value) {
-        const ch = p < B.aOut[1] ? 'I' : p < B.cIn[0] ? 'II' : 'III';
-        if (chRef.value.dataset.ch !== ch) {
-          chRef.value.dataset.ch = ch;
-          chRef.value.textContent = `Ch. ${ch} / III`;
-        }
-      }
 
       if (hintRef.value) {
         hintRef.value.style.opacity = String(
@@ -1139,12 +1341,18 @@
       }
       glWalk?.dispose();
       glFace?.dispose();
+      glBridge?.dispose();
+      glGate?.dispose();
       glSteps?.dispose();
       glWalk = null;
       glFace = null;
+      glBridge = null;
+      glGate = null;
       glSteps = null;
       aFrame.classList.remove('isc-gl-ready');
       bFrame.classList.remove('isc-gl-ready');
+      dFrame.classList.remove('isc-gl-ready');
+      eFrame.classList.remove('isc-gl-ready');
       cFrame.classList.remove('isc-gl-ready');
       ro.disconnect();
       scroller.removeEventListener('scroll', onScroll);
@@ -1248,79 +1456,15 @@
     left: 0;
     right: 0;
     top: 0;
-    height: 64px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 0 var(--isc-g, 24px);
+    justify-content: flex-end;
+    padding: 12px var(--isc-g, 24px) 0;
     z-index: 60;
     pointer-events: none;
   }
-  .isc-nav-right {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    pointer-events: auto;
-  }
-  .isc-brand {
-    font-family: var(--font-sans, system-ui, sans-serif);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--isc-ink-ui);
-    opacity: 0.65;
-    transition: color 0.45s ease;
-  }
-  .isc-ch {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--isc-ink-ui);
-    opacity: 0.78;
-    transition: color 0.45s ease;
-    white-space: nowrap;
-  }
-  .isc-esc {
-    font-family: var(--font-sans, system-ui, sans-serif);
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--isc-ink-ui);
-    opacity: 0.55;
-    transition: color 0.45s ease;
-  }
-  .isc-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 38px;
-    padding: 0 16px;
-    border: 1.5px solid var(--isc-ink-ui);
-    background: var(--isc-ink);
-    color: var(--isc-cream);
-    font-family: var(--isc-type);
-    font-size: 13px;
-    border-radius: 2px;
-    box-shadow: 3px 3px 0 rgba(11, 10, 9, 0.25);
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.45s ease;
-  }
-  .isc-cta:hover,
-  .isc-cta:focus-visible {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 rgba(11, 10, 9, 0.32);
-  }
-  .isc-cta:focus-visible {
-    outline: 2px solid var(--isc-ochre);
-    outline-offset: 3px;
-  }
   .isc-close {
+    pointer-events: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1694,7 +1838,6 @@
     .isc-spark-dot {
       animation: none;
     }
-    .isc-cta,
     .isc-outro-btn,
     .isc-close {
       transition: none;
