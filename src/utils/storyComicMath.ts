@@ -108,6 +108,25 @@ export function iscCover(
 export const iscParallaxOffset = (norm: number, maxPx: number, weight = 1): number =>
   iscClamp(norm, -1, 1) * maxPx * iscClamp(weight);
 
+/** Normalized cover transform (x/fw, y/fh, w/fw, h/fh) matching iscCover for WebGL UVs. */
+export function iscCoverNorm(
+  iw: number,
+  ih: number,
+  fw: number,
+  fh: number,
+  z: number,
+  fx: number,
+  fy: number,
+): CoverBox {
+  const c = iscCover(iw, ih, fw, fh, z, fx, fy);
+  return {
+    x: fw > 0 ? c.x / fw : 0,
+    y: fh > 0 ? c.y / fh : 0,
+    w: fw > 0 ? c.w / fw : 1,
+    h: fh > 0 ? c.h / fh : 1,
+  };
+}
+
 /** Smoothly damp Panel III pointer parallax to 0 before the crimson disc flood begins. */
 export const iscPointerFadeBeforeFlood = (p: number): number =>
   1 - iscEaseInOut(iscSpan(p, 0.76, ISC_BEATS.flood[0]));

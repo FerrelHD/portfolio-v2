@@ -6,6 +6,7 @@ import {
   STORY_META,
   iscClamp,
   iscCover,
+  iscCoverNorm,
   iscDamp,
   iscEaseInOut,
   iscEaseOut,
@@ -112,5 +113,29 @@ describe('storyComicMath', () => {
     assert.ok(Math.abs(mid - 0.5) < 1e-6);
     assert.equal(iscPointerFadeBeforeFlood(ISC_BEATS.flood[0]), 0);
     assert.equal(iscPointerFadeBeforeFlood(0.95), 0);
+  });
+
+  it('keeps iscCoverNorm mapped UV corners inside [0, 1] for WebGL sampling', () => {
+    const cases = [
+      { iw: STORY_META.WALK.w, ih: STORY_META.WALK.h, fw: 1080, fh: 720, z: 1.08, fx: 0.55, fy: 0.7 },
+      { iw: STORY_META.WALK.w, ih: STORY_META.WALK.h, fw: 343, fh: 446, z: 1.32, fx: 0.55, fy: 0.7 },
+      { iw: STORY_META.FACE.w, ih: STORY_META.FACE.h, fw: 540, fh: 750, z: 1.08, fx: 0.6, fy: 0.34 },
+      { iw: STORY_META.STEPS.w, ih: STORY_META.STEPS.h, fw: 1080, fh: 720, z: 2.66, fx: 0.489, fy: 0.44 },
+    ];
+
+    for (const c of cases) {
+      const norm = iscCoverNorm(c.iw, c.ih, c.fw, c.fh, c.z, c.fx, c.fy);
+      for (const [u, v] of [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ]) {
+        const texU = (u - norm.x) / norm.w;
+        const texV = (v - norm.y) / norm.h;
+        assert.ok(texU >= -1e-6 && texU <= 1 + 1e-6, `texU out of [0,1]: ${texU}`);
+        assert.ok(texV >= -1e-6 && texV <= 1 + 1e-6, `texV out of [0,1]: ${texV}`);
+      }
+    }
   });
 });
